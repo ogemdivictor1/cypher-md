@@ -8,7 +8,7 @@ const { startBot, connections = new Map(), sessions = new Map(), startTime, isCo
 const { pairWithWhiskey } = require('./pair');
 
 const ALLOWED_NUMBERS_FILE = path.join(__dirname, '..', 'allowed_numbers.json');
-const MAX_ALLOWED_NUMBERS = parseInt(process.env.MAX_NUMBERS, 10) || 50;
+const MAX_ALLOWED_NUMBERS = parseInt(process.env.MAX_NUMBERS, 10) || 6;
 
 function loadAllowedNumbers() {
   try {
@@ -58,7 +58,7 @@ function requireAdmin(req, res, next) {
 
 async function main() {
   await storage.initBackend();
-  if (!process.env.DISABLE_WARP && warp.hasBinaries()) await warp.start().catch(() => {});
+  if (process.env.ENABLE_WARP && warp.hasBinaries()) await warp.start().catch(() => {});
 
   // ─── Auto-restore saved sessions (up to MAX_ALLOWED_NUMBERS) ───
   const preAllowed = loadAllowedNumbers();
@@ -231,7 +231,7 @@ async function main() {
     });
   });
 
-  const PORT = process.env.PORT || 3000;
+  const PORT = process.env.PORT || 10000;
   server.listen(PORT, () => {
     console.log(`[SRV] listening on :${PORT}`);
   });
