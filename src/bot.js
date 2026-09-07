@@ -1493,7 +1493,7 @@ antispam: {
         const key = args.slice(1).join('').trim();
         if (!key) throw new Error('❌ Usage: .premium key <KEY>');
         const lic = await storage.redeemLicense(key, _s.phoneNumber);
-        if (!lic) throw new Error('❌ Invalid license key or already in use by another number.');
+        if (!lic) throw new Error('❌ Invalid or already-used license key. Each key unlocks exactly once — buy a new one to renew.');
         const days = lic.days || 30;
         _s.premiumKey = key;
         _s.premiumExpiresAt = Date.now() + days * 86400000;

@@ -184,8 +184,8 @@ async function saveLicenses(data) {
 const REDEEM_LICENSE_LUA = `
 if redis.call('EXISTS', KEYS[1]) == 0 then return nil end
 local number = redis.call('HGET', KEYS[1], 'number')
-if number and number ~= ARGV[1] then return 'taken' end
-if not number or number == '' then redis.call('HSET', KEYS[1], 'number', ARGV[1]) end
+if number ~= false and number ~= '' then return 'taken' end
+redis.call('HSET', KEYS[1], 'number', ARGV[1])
 return redis.call('HGET', KEYS[1], 'days')
 `;
 

@@ -132,8 +132,7 @@ async function redeemLicense(key, phoneNumber) {
   try {
     const data = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : {};
     const lic = data[key];
-    if (!lic) return null;
-    if (lic.number && lic.number !== phoneNumber) return null;
+    if (!lic || lic.number) return null;
     lic.number = phoneNumber;
     fs.writeFileSync(file, JSON.stringify(data));
     return { key, number: phoneNumber, days: lic.days || 30 };

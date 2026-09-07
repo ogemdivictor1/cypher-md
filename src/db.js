@@ -205,7 +205,7 @@ async function saveLicenses(data) {
 async function redeemLicense(key, phoneNumber) {
   const { rows } = await pool.query(
     `UPDATE licenses SET number = $2, updated_at = NOW()
-     WHERE key = $1 AND (number IS NULL OR number = $2)
+     WHERE key = $1 AND (number IS NULL OR number = '')
      RETURNING key, number, days`,
     [key, phoneNumber]
   );
