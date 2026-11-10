@@ -1282,7 +1282,8 @@ antispam: {
         `• *.testimg*\n  Tests the media pipeline by sending a simple test image. ` +
         `Useful to verify that media uploads are working correctly.\n\n` +
         `• *.play* / *.song* / *.yt* <name or URL>\n  Downloads audio from YouTube. ` +
-        `Provide a song name to search or a direct YouTube URL. The audio is sent as an MP3.\n\n` +
+        `Provide a song name to search or a direct YouTube URL. The audio is sent as an MP3. ` +
+        `⚠️ Temporarily unavailable.\n\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
         `🛠️ *UTILITY COMMANDS*\n\n` +
         `• *.reverse* / *.r <text>*\n  Reverses the text you provide. Example: *.reverse hello* → "olleh". ` +
@@ -1393,6 +1394,10 @@ antispam: {
   },
   play: {
     handler: async (conn, from, args) => {
+      // yt-dlp downloads temporarily disabled — see YT_DLP_ENABLED
+      if (!process.env.YT_DLP_ENABLED) {
+        return conn.sendMessage(from, { text: '⚠️ Music downloads are temporarily unavailable. Please check back later.' });
+      }
       if (!args.length) throw new Error('❌ Usage: .play <song name or YouTube URL>');
       const query = args.join(' ');
       let url = query;
@@ -1474,7 +1479,7 @@ antispam: {
   menu: {
     handler: async (conn, from) => {
       const menuText = `*📋 CYPHER MD Commands*\n\n` +
-        `🏓 .ping / .p\n🕐 .time\n🔄 .reverse / .r <text>\n💬 .quote\n📝 .bio\n🖼️ .getpp [@user]\n🎭 .sticker / .s\n🖼️ .toimage / .ti\n⏱️ .runtime / .uptime\n📊 .stats\n🧹 .clearsession\n🧪 .testimg\n🎵 .play / .song <name>\n🆔 .id / .jid\n\n` +
+        `🏓 .ping / .p\n🕐 .time\n🔄 .reverse / .r <text>\n💬 .quote\n📝 .bio\n🖼️ .getpp [@user]\n🎭 .sticker / .s\n🖼️ .toimage / .ti\n⏱️ .runtime / .uptime\n📊 .stats\n🧹 .clearsession\n🧪 .testimg\n🎵 .play / .song <name> _(temporarily unavailable)_\n🆔 .id / .jid\n\n` +
         `🤖 *AI & MEDIA*\n👻 .ghost [num] <text>\n📸 .vv (reply to VV)\n❓ ??? (reply to VV → DM)\n👁️ .monitor / .mon <number>\n🎨 .img <prompt>\n\n` +
         `🤖 *AI CHAT*\n.aichat key <groq_key>\n.aichat add <num>\n.aichat remove <num>\n.aichat list (shows my groups)\n.aichat system <prompt>\n.aichat addgc [jid]\n\n` +
         `🛡️ *GROUP (Admin)*\n.kick .warn .unwarn .ban .delete .mute .unmute\n.antilink on|off .antistatus on|off .antispam on|off .tagall / .tag\n\n` +
