@@ -2726,3 +2726,14 @@ ode --check src/bot.js OK; git diff --check only CRLF warnings. Restarted as nod
 ### 2026-12-09 â€” PRE â€” Push the Vercel website files to GitHub
 - **Scope:** Owner requested the website source push only. Use `website` based on the fetched GitHub `origin/main`, isolated from the working `main` and its three unpublished bot commits. Bundle Vite's production assets inside `web/` and check a clean website build before pushing.
 - **Remote check:** Fetch of `ogemdivictor1/cypher-md` succeeded. Noninteractive dry-run push returned `fatal: Cannot prompt because user interactivity has been disabled` / `terminal prompts disabled`; an authorized GitHub account is needed for writes.
+
+### 2026-12-09 — PRE — Push full system to ogemdivictor1/cypher-md-main
+- **Phase/task:** Repository delivery (app + website + bot + cloud).
+- **What:** Owner supplied a GitHub PAT and asked to push all relevant files to the private repo `ogemdivictor1/cypher-md-main`. Harden `.gitignore` (contacts DB/WAL, view-once media, Android `.cxx`, APK/AAB, `warp.conf`), stage the full source, exclude secrets, commit, and force-push `main` (target repo was an empty README init).
+- **Files touched:** `.gitignore`, new commit over `main`, `opencode.md`.
+- **Blockers/notes:** Never log or commit the PAT; remove tracked `warp.conf` because it held a WARP private key.
+
+### 2026-12-09 — POST — Full system pushed to cypher-md-main
+- **Result:** Committed `241` files (Android app, `web/`, `cloud/`, `firebase/`, `src/`, `poc/`, docs) and force-pushed to `ogemdivictor1/cypher-md-main` `main`. Removed tracked `warp.conf` in a follow-up commit (`chore: stop tracking warp.conf`). Verified remote top level (23 entries) and HEAD `51ef631`. `warp.conf` no longer present at tip; it remains in earlier history and should be rotated if that config was live.
+- **Excluded by `.gitignore`:** `.env`, `auth_info/`, `vv_data_*.json`, `allowed_numbers.json`, `licenses.json`, `contacts_*.db*`, `viewonce_media/`, `status_media/`, runtime logs, `google-services.json`, `local.properties`, `poc/out/`, `poc/.runtime/`, `node_modules/`, built APKs/payloads.
+- **Next:** Rotate the exposed WARP key, optionally scrub `warp.conf` from history, then continue cloud go-live and Kotlin client wiring.
