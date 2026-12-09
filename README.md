@@ -77,11 +77,13 @@ npm run build      # tsc --noEmit && vite build
 npm run dev        # local preview
 ```
 
-Deploy hosting, rules and indexes with the Firebase CLI:
+The site is deployed on **Vercel** (project root `web`, see `web/vercel.json`). It talks to Firestore directly for live promos/announcements, so deploy the rules and indexes once:
 
 ```bash
-firebase deploy --only hosting,firestore:rules,firestore:indexes
+npx firebase-tools deploy --only firestore:rules,firestore:indexes --project cypher-md-aa391
 ```
+
+Add the Vercel domain under Firebase Authentication → Authorized domains, and set `VITE_FIREBASE_APP_ID` / `VITE_FIREBASE_API_KEY` in Vercel. See `web/README.md`.
 
 ---
 

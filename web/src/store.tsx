@@ -123,30 +123,9 @@ const makeSeed = (): Seed => {
       { id: 'month_30', name: '30 Days', days: 30, price: 3000, tagline: 'Most popular', highlight: true },
       { id: 'year_365', name: '365 Days', days: 365, price: 25000, tagline: 'Best value' }
     ],
-    promos: [
-      {
-        id: 'p1', label: 'Weekend sale', percentOff: 20, appliesTo: 'month_30',
-        maxUses: 100, uses: 37, expiresAt: new Date(now + 10 * DAY).toISOString(), active: true
-      },
-      {
-        id: 'p2', label: 'Yearly deal', percentOff: 30, appliesTo: 'year_365',
-        maxUses: 50, uses: 12, expiresAt: new Date(now + 21 * DAY).toISOString(), active: true
-      }
-    ],
-    announcements: [
-      {
-        id: 'a1', message: 'New version 0.3.53 is live — music search and playback fixes.',
-        createdAt: new Date(now - 2 * DAY).toISOString(), active: true
-      },
-      {
-        id: 'a2', message: 'Weekend sale: 20% off the 30-day plan.',
-        createdAt: new Date(now - DAY).toISOString(), active: true
-      },
-      {
-        id: 'a3', message: 'Scheduled maintenance Sunday 02:00–03:00 WAT.',
-        createdAt: new Date(now - 4 * 60 * 60 * 1000).toISOString(), active: true
-      }
-    ],
+    // Live promos and announcements come from Firestore; no demo content is bundled.
+    promos: [],
+    announcements: [],
     update: {
       versionCode: 80,
       versionName: '0.3.54',

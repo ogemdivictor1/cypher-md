@@ -10,7 +10,32 @@ The operations panel includes Overview, Announcements (create/edit/show/hide), P
 
 **Publish on `/admin` → Firestore → Updates / Promos in APK v102+.** No direct connection to a phone is necessary. An online device with the relevant screen open receives a snapshot as the data changes. A closed app reads the latest data when that screen is opened again. These are in-app feeds, not push notifications or WhatsApp broadcasts.
 
-## First deployment on the free tier (Windows)
+## Host the site on Vercel (recommended)
+
+The site is a static Vite build. Vercel only serves the browser UI; **live promos and announcements still travel through Firestore**. `/admin` writes the `announcements`/`promos` collections with the Firebase Web SDK, and APK v102+ reads the same collections with the Android SDK. No APK change is required.
+
+1. Import this repository in Vercel and set **Root Directory** to `web` so Vercel uses `web/vercel.json` (`npm run build` → `dist`).
+2. Add `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_API_KEY` (from the Firebase **Web** app in project `cypher-md-aa391`) to the Vercel project's environment variables. This is a Web app config, not the Android `google-services.json`. Without these values the build looks for `/__/firebase/init.json`, which Vercel does not serve.
+3. Deploy. The site is available at `https://<project>.vercel.app` (or your custom domain).
+4. In **Firebase Console → Authentication → Settings → Authorized domains**, add that Vercel domain. Otherwise admin sign-in fails with `auth/unauthorized-domain`.
+5. Deploy the feed rules and the two composite indexes once, from any machine:
+
+   ```powershell
+   npx firebase-tools login
+   npx firebase-tools deploy --only "firestore:rules,firestore:indexes" --project cypher-md-aa391
+   ```
+
+   Wait for **Firestore → Indexes → Enabled** before testing the APK. `announcements` needs `(active, createdAt)`; `promos` needs `(active, expiresAt)`.
+6. Grant the admin claim to the publisher account, then sign out and back in on `/admin`:
+
+   ```powershell
+   $env:GOOGLE_APPLICATION_CREDENTIALS = 'C:\private\firebase-admin.json'
+   node cloud/scripts/set-admin.mjs YOUR_VERIFIED_EMAIL --project cypher-md-aa391
+   ```
+
+   Keep the service-account JSON outside the repository. With the same credentials in `cloud/.env.local`, `node scripts/clear-feed.mjs` (run from `cloud/`) lists all `announcements`/`promos`; add `--apply` to delete them.
+
+## Optional: Firebase Hosting instead of Vercel
 
 1. Open the Firebase console for `cypher-md-aa391`. Check **Usage and billing → Spark**. Choose **Hosting** (the classic static product); its included `web.app` domain works without purchasing a domain. The APK already uses this project's Auth and Firestore. No Functions, App Hosting, Cloud Storage or Paystack configuration is needed for these feeds.
 2. **Project settings → General → Your apps → Add app → Web (`</>`)**. Name it *CYPHER MD Publisher*. Use the existing Hosting site if the console offers to link it. The site can initialize from Hosting's public `/__/firebase/init.json`. Alternatively copy `web/.env.example` to `web/.env.local` and fill `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_API_KEY` from that **Web** app's SDK configuration, then rebuild. An Android config or service-account key is not a Web app config.

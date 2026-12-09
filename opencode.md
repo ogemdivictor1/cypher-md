@@ -2753,3 +2753,11 @@ ode --check src/bot.js OK; git diff --check only CRLF warnings. Restarted as nod
 - **Pushed:** Rebuilt the orphan curated tree from `HEAD` (160 files) and force-pushed `ogemdivictor1/cypher-md-main` `main`. Included `AGENTS.md` and `opencode.md`; excluded secrets/build artifacts and `poc/ci`.
 - **Verified:** Remote HEAD via `ls-remote`, wrapper blob mode `100755`, forbidden-file scan clean (`.env`, `warp.conf`, `google-services.json`, `local.properties`, auth/session/DB, `node_modules`, build dirs).
 - **Notes:** `poc/scripts/build-payload.sh` only verifies patch markers — `npm ci`/`npm update` still wipes the `node_modules` patches, so follow `AGENTS.md` before building.
+
+### 2026-12-09 — PRE — Host website on Vercel and keep Firestore feeds
+- **Plan:** Owner will host the site on Vercel (not Firebase Hosting) and wants live promos/announcements to keep reaching the APK, with all demo content removed. Chosen design: Vercel serves the static UI; Firestore remains the delivery transport (admin writes via Web SDK, APK v102+ reads via Android SDK). Verified the field contract and both composite indexes (`active+createdAt`, `active+expiresAt`).
+- **Blocker:** No Vercel auth and the Firebase CLI login is expired; `cloud/.env.local` has empty `FIREBASE_CLIENT_EMAIL`/`FIREBASE_PRIVATE_KEY`. Owner prefers browser consoles over terminal.
+
+### 2026-12-09 — POST — Web feed prep; deploy pending browser auth
+- **Delivered:** Removed the demo promos/announcements seed from `web/src/store.tsx` (live data comes from Firestore); production web build passes. Added `cloud/scripts/clear-feed.mjs` (dry-run by default, `--apply` deletes `announcements`/`promos`). Documented the Vercel flow in `README.md` and `web/README.md` (root `web`, VITE Firebase Web env, authorized domain, rules/indexes, admin claim).
+- **Pending:** Vercel import/deploy, Firestore rules/indexes, admin claim, and deleting the live demo documents all require owner auth. Browser walkthrough provided.
