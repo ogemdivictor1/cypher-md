@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+app/google-services.json
+*.jks
+*.keystore
+
+app/libnode/bin/*/*.so
+app/libnode/include/
+app/src/main/assets/*.zip

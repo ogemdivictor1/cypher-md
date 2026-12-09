@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Admin Panel (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Admin Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30 px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9h8T0Y9ikFnV52H49rraZF-6A4xUDURlgRAiqcxTviLlPf65os4DCVchtT_bVAgRFokIv9EmlT8JA7tIeSDCj21j6i5hQwQJpJe_Rjk6V68FDuZTod63ZoFp6MXMErt-R3r6BAdqo3G3GoEVwuOYY-mjEcz59N-f6H_6yuXXZnptoyaqThuyQm0rCW511Fp2eejYnX4eQShsR1-5zHjfkfGKpgaqyR6kSFolWJxB_7UGh_BkBus9UOvkM" alt="CYPHER MD emblem" class="w-9 h-9 rounded-full object-cover border border-primary">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CYPHER MD</span>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ADMIN CONSOLE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm" data-design-text-token="mono-sm">LIVE</span>
+        <a href="../web-download-portal-mobile/WebDownloadPortalMobile.html" aria-label="Open download portal" class="w-9 h-9 rounded-md bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg p-page-margin">
+      <!-- 2x2 KPI Grid -->
+      <section aria-label="Key metrics" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">APP USERS</span>
+          <span class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1,284</span>
+          <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+64 wk</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ACTIVE SUBS</span>
+          <span class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">842</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">65.5% paid</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">REVENUE (30D)</span>
+          <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₦1,840,000</span>
+          <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+18%</span>
+        </div>
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">APK DOWNLOADS</span>
+          <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">2,910</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v0.3.57</span>
+        </div>
+      </section>
+
+      <!-- Post App Announcement -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Post App Announcement</h1>
+          <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">TO APP</span>
+        </header>
+
+        <input type="text" placeholder="Headline (e.g. v0.3.58 is live)" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm px-3 py-2 focus:border-primary focus:ring-0">
+        <textarea rows="2" placeholder="Update message..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm px-3 py-2 focus:border-primary focus:ring-0"></textarea>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwZCAC2WNxkP9hoUaFfgf00UI5xPaPR0RNwEESpaDsCSAdguvxhAIgyXoBuUA0NvPzb9M6Yq0pBhm1Ph2XpddZFHqRKqjmVuOSEScnCKdzFfeqqdmyBhCuBkLyLFmED5p1LSPfJEjuvwUoMoyaCw3o1sfjxckcqenLclbP021DHeuSE566AnnU4f5iPx7J5YVzJeLIESTS04tr1tJKV7nXJRJTXGsebIHlydLf3FGGY77IL9kqqiGdv0DHLKvQxld7tA" alt="Release banner" class="w-full h-14 object-cover rounded-md border-2 border-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLR8tHzzBP0erCN3HCOk4AGGhI8HYA-hKCZGCG6YMKH27l4ZE2VRrLwi6OFqfWbA_Zt4I6cGJoCbCfkC11oqjXiOQStnCpjBQt_WZ5kY0pkJRl0AUdn9OcxRJXaegid7GkO6aK0_mOlmoQN1_MXnbYWeo0UEJi9h3WdlpF8w9xhPKXaki_zETt0pMDhFxVtxmveNBRH8xdl39oN7ikUHYrTg_RSXSxhQ4OAmz2LlT-ybuNXgaHHpf_zwHLwrCIcsp1XFk" alt="Promo banner" class="w-full h-14 object-cover rounded-md border border-outline-variant">
+        </div>
+
+        <button id="mPublishBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-label">
+          <span class="text-label-md" data-design-text-token="label-md">Publish to App</span>
+        </button>
+        <p id="mPublishMsg" class="hidden font-mono text-mono-sm text-on-success-container bg-success-container rounded-md px-2.5 py-1.5" data-design-text-token="mono-sm">Published to app feed.</p>
+      </section>
+
+      <!-- Plan Prices & Promo Sales -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Prices &amp; Promo Sales</h2>
+          <button id="mBumpBtn" type="button" class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">+10% Price</button>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <div class="rounded-md bg-surface-container border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1D</span>
+            <span id="mPrice1d" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦500</span>
+          </div>
+          <div class="rounded-md bg-surface-container border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">30D</span>
+            <span id="mPrice30d" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦3,000</span>
+          </div>
+          <div class="rounded-md bg-surface-container border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">365D</span>
+            <span id="mPrice365d" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦25,000</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs pt-1">
+          <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">Weekend · 20%</span>
+          <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm" data-design-text-token="mono-sm">Yearly · 30%</span>
+        </div>
+      </section>
+
+      <!-- Mobile Subscriber Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Subscribers</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">842 active</span>
+        </header>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant divide-y divide-outline-variant overflow-hidden">
+          <div class="p-3 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">operator@cyphermd.app</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Infinix X6728B · 30 Days</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">ACTIVE</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">1,000d</span>
+            </div>
+          </div>
+
+          <div class="p-3 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">daniel.k@gmail.com</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Samsung A54 · 365 Days</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">ACTIVE</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">342d</span>
+            </div>
+          </div>
+
+          <div class="p-3 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">amara.b@outlook.com</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Redmi Note 12 · 1 Day</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">EXPIRED</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0d</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('mPublishBtn').addEventListener('click', () => {
+      document.getElementById('mPublishMsg').classList.remove('hidden');
+    });
+    document.getElementById('mBumpBtn').addEventListener('click', () => {
+      document.getElementById('mPrice1d').textContent = '₦550';
+      document.getElementById('mPrice30d').textContent = '₦3,300';
+      document.getElementById('mPrice365d').textContent = '₦27,500';
+    });
+  </script>
+
+
+</body></html>

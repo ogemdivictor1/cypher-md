@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Email Sent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col justify-center p-page-margin gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Status Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm">
+      <div class="w-16 h-16 rounded-full bg-success-container border border-success/40 flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mark_email_read</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="font-mono text-mono-sm text-success tracking-widest" data-design-text-token="mono-sm">RESET LINK DISPATCHED</span>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">Check your email</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          We sent password reset instructions to
+          <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">operator@cyphermd.app</span>
+        </p>
+      </div>
+    </header>
+
+    <!-- Action & Guidance Card -->
+    <section class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Didn&#39;t see it yet?</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Check your spam or promotions folder. The reset link expires in 15 minutes.</p>
+        </div>
+      </div>
+
+      <a href="../auth-login/LogIn.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3.5 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-center hover:bg-secondary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span class="text-label-lg" data-design-text-token="label-lg">Back to Sign In</span>
+      </a>
+
+      <button id="resendBtn" type="button" class="w-full py-3 px-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label hover:border-primary/60 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span id="resendLabel" class="text-label-lg" data-design-text-token="label-lg">Resend Reset Email</span>
+      </button>
+    </section>
+
+    <!-- Footer Cross-link -->
+    <p class="text-center font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+      Wrong email address?
+      <a href="../auth-forgot-password/ForgotPassword.html" class="font-label text-label-md text-primary hover:text-secondary ml-1" data-design-text-token="label-md">Try another email</a>
+    </p>
+  </main>
+
+  <script>
+    const resendBtn = document.getElementById('resendBtn');
+    const resendLabel = document.getElementById('resendLabel');
+    resendBtn.addEventListener('click', () => {
+      resendLabel.textContent = 'Reset Email Resent';
+      resendBtn.classList.add('border-success/60', 'text-success');
+      setTimeout(() => {
+        resendLabel.textContent = 'Resend Reset Email';
+        resendBtn.classList.remove('border-success/60', 'text-success');
+      }, 4000);
+    });
+  </script>
+
+
+</body></html>

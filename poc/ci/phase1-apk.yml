@@ -1,0 +1,61 @@
+name: phase1-apk
+
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip zip binutils
+          yes | sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1" "ndk;27.2.12479018"
+
+      - name: Fetch nodejs-mobile runtime
+        run: bash poc/scripts/fetch-nodejs-mobile.sh
+
+      - name: Verify 16 KB page alignment (runtime)
+        run: bash poc/scripts/check-16kb.sh
+
+      - name: Build bot payload
+        run: bash poc/scripts/build-payload.sh
+
+      - name: Stage runtime and payload
+        run: |
+          mkdir -p poc/android/app/src/main/assets
+          cp poc/out/bot-payload.zip poc/android/app/src/main/assets/bot-payload.zip
+          mkdir -p poc/android/app/libnode
+          cp -r poc/.runtime/extracted/bin poc/android/app/libnode/bin
+          cp -r poc/.runtime/extracted/include poc/android/app/libnode/include
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: poc/android
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Verify 16 KB page alignment (app libraries)
+        run: bash poc/scripts/check-16kb.sh poc/android/app/build
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-apk
+          path: poc/android/app/build/outputs/apk/debug/*.apk

@@ -1,10 +1,39 @@
 node_modules/
 .env
+poc/.runtime/
+poc/out/
+.android-sdk/
 auth_info/
 cleanup.*
 vv_data.json
+vv_data_*.json
 allowed_numbers.json
 licenses.json
+runtime.lock
+runtime-*.log
+status_media/
+
+# Local Firebase Emulator Suite output
+/.firebase/
+/firebase-debug.log
+/firestore-debug.log
+/ui-debug.log
 
 # ytdl-core player script debug files
 *player-script.js
+
+# Local runtime state / databases
+contacts_*.db
+contacts_*.db-wal
+contacts_*.db-shm
+viewonce_media/
+warp.conf
+
+# Android build scratch
+poc/android/app/.cxx/
+*.apk
+*.aab
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Announcements</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex flex-col gap-gutter-lg p-page-margin">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Announcements</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Updates from CYPHER MD</p>
+        </div>
+        <button id="toggleComposerBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-primary text-on-primary font-label hover:bg-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+          <span class="text-label-md" data-design-text-token="label-md">Post</span>
+        </button>
+      </header>
+
+      <!-- Interactive Image Post Composer -->
+      <section id="composerPanel" class="hidden rounded-lg bg-surface-container border border-primary/40 p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Create image announcement</h2>
+          <button id="closeComposerBtn" type="button" aria-label="Close composer" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <textarea id="postMessageInput" rows="2" placeholder="Write release notes or promo copy..." class="w-full rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md p-3 focus:border-primary focus:ring-0"></textarea>
+
+        <!-- Image Attachment Picker -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ATTACH IMAGE</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-img="../../images/announcement_music_v0354.jpg" class="preset-img-btn rounded-md overflow-hidden border-2 border-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqr0Oycim4wkBsJDubBCk1EiqhnDNyYNi3CFGW_B61RpXQkjZf-iPpJPSX9gRLc8GzIdq8UkH2gRAyxkf_CPH9qBeyL8AzFWMI9MHab19SEmDQ9Canq_RaX6WE9sm2q5aTeqzWkqfg7ahAZ95GyGaToZZmJ53ewCoiTYS3fdzcDkrU4OReE8Rl5Ij9Nfz8awqRMn7pZdx0lyzbtn1OFgWX8fSejIHvi8RKxTOzQni-dqAExEJv1Y6M0PWW9GvSEpUDUw" alt="Audio waveform banner" class="w-full h-14 object-cover">
+            </button>
+            <button type="button" data-img="../../images/announcement_weekend_sale.jpg" class="preset-img-btn rounded-md overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg64sAcYci_XOrVECmdOs2Dej-Q7pO5hZj-j8Y82N0JzjCp9g5MTZwf4fb0_S0Ya-VYe1Il5IXiOYCJHsO10qLcf0OXR1GqsX4EpBaUKAEjm2gryaPm-557c7CbPesxDEdiAztmav0-8iYBkQPFgc0NVANs_79mWa4AFO7c5ZVD30wtT99OOyZIKW9vCNqxSmk64vLVLcO_YCBli6BqzlI8ocm3sg83zHfHIpuC9vVREtfK_HJPshGq85wWGMm9qe5foI" alt="Weekend sale banner" class="w-full h-14 object-cover">
+            </button>
+            <label class="rounded-md border border-dashed border-outline-variant bg-surface-container-lowest h-14 flex flex-col items-center justify-center gap-0.5 cursor-pointer hover:border-primary">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">upload</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Upload</span>
+              <input id="fileUploadInput" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <button id="publishPostBtn" type="button" class="w-full py-2.5 rounded-md bg-primary text-on-primary font-label hover:bg-secondary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Publish Announcement</span>
+        </button>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">All (3)</button>
+        <button type="button" data-filter="release" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Releases</button>
+        <button type="button" data-filter="promo" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Promos</button>
+        <button type="button" data-filter="maintenance" class="filter-chip px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">System</button>
+      </div>
+
+      <!-- Rich Media Announcements Feed -->
+      <section id="announcementsFeed" class="flex flex-col gap-gutter-md">
+        <!-- Post 1: Release with Image -->
+        <article data-category="release" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="feed-card rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col gap-gutter-sm p-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">RELEASE · v0.3.54</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Dec 04, 2026</span>
+          </header>
+          <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">New version 0.3.54 is live — music search and playback fixes.</h2>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqr0Oycim4wkBsJDubBCk1EiqhnDNyYNi3CFGW_B61RpXQkjZf-iPpJPSX9gRLc8GzIdq8UkH2gRAyxkf_CPH9qBeyL8AzFWMI9MHab19SEmDQ9Canq_RaX6WE9sm2q5aTeqzWkqfg7ahAZ95GyGaToZZmJ53ewCoiTYS3fdzcDkrU4OReE8Rl5Ij9Nfz8awqRMn7pZdx0lyzbtn1OFgWX8fSejIHvi8RKxTOzQni-dqAExEJv1Y6M0PWW9GvSEpUDUw" alt="Music search waveform update" class="w-full h-40 object-cover rounded-md border border-outline-variant">
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Faster audio indexing and smoother WhatsApp voice-note streaming across all active Android nodes.</p>
+        </article>
+
+        <!-- Post 2: Promo with Image -->
+        <article data-category="promo" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="feed-card rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col gap-gutter-sm p-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">PROMO · 20% OFF</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Dec 05, 2026</span>
+          </header>
+          <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Weekend sale: 20% off the 30-day plan.</h2>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg64sAcYci_XOrVECmdOs2Dej-Q7pO5hZj-j8Y82N0JzjCp9g5MTZwf4fb0_S0Ya-VYe1Il5IXiOYCJHsO10qLcf0OXR1GqsX4EpBaUKAEjm2gryaPm-557c7CbPesxDEdiAztmav0-8iYBkQPFgc0NVANs_79mWa4AFO7c5ZVD30wtT99OOyZIKW9vCNqxSmk64vLVLcO_YCBli6BqzlI8ocm3sg83zHfHIpuC9vVREtfK_HJPshGq85wWGMm9qe5foI" alt="Weekend sale promotional banner" class="w-full h-40 object-cover rounded-md border border-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm pt-1">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-applied at checkout</span>
+            <a href="../plans-payment/PlansPayment.html" class="font-label text-label-md text-primary hover:text-secondary" data-design-text-token="label-md">Claim 20% Off</a>
+          </div>
+        </article>
+
+        <!-- Post 3: Maintenance -->
+        <article data-category="maintenance" class="feed-card rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">MAINTENANCE</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Dec 06, 2026</span>
+          </header>
+          <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Scheduled maintenance Sunday 02:00–03:00 WAT.</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Relay servers will undergo a brief 60-minute upgrade. Active Android nodes will auto-reconnect.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 w-full max-w-[390px] z-30 bg-surface-container-low border-t border-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="../bot-node-dashboard/BotNodeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Node</span>
+      </a>
+      <a href="../announcements/Announcements.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Updates</span>
+      </a>
+      <a href="../sales-promos/SalesPromos.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Promos</span>
+      </a>
+      <a href="../profile-hub/ProfileHub.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="8c352aff86ae49b9===../../images/announcement_music_v0354.jpg">
+    const composerPanel = document.getElementById('composerPanel');
+    document.getElementById('toggleComposerBtn').addEventListener('click', () => composerPanel.classList.toggle('hidden'));
+    document.getElementById('closeComposerBtn').addEventListener('click', () => composerPanel.classList.add('hidden'));
+
+    let selectedImgSrc = 'https://lh3.googleusercontent.com/aida/ALJJyrBqr0Oycim4wkBsJDubBCk1EiqhnDNyYNi3CFGW_B61RpXQkjZf-iPpJPSX9gRLc8GzIdq8UkH2gRAyxkf_CPH9qBeyL8AzFWMI9MHab19SEmDQ9Canq_RaX6WE9sm2q5aTeqzWkqfg7ahAZ95GyGaToZZmJ53ewCoiTYS3fdzcDkrU4OReE8Rl5Ij9Nfz8awqRMn7pZdx0lyzbtn1OFgWX8fSejIHvi8RKxTOzQni-dqAExEJv1Y6M0PWW9GvSEpUDUw';
+    document.querySelectorAll('.preset-img-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-img-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-primary');
+          b.classList.add('border', 'border-outline-variant');
+        });
+        btn.classList.remove('border', 'border-outline-variant');
+        btn.classList.add('border-2', 'border-primary');
+        selectedImgSrc = btn.dataset.img;
+      });
+    });
+
+    document.getElementById('publishPostBtn').addEventListener('click', () => {
+      const msg = document.getElementById('postMessageInput').value.trim() || 'New CYPHER MD image announcement posted.';
+      const feed = document.getElementById('announcementsFeed');
+      const card = document.createElement('article');
+      card.className = 'feed-card rounded-lg bg-surface-container-low border border-primary/50 overflow-hidden flex flex-col gap-gutter-sm p-gutter-md';
+      card.dataset.category = 'release';
+      card.innerHTML = `
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">NEW POST</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Just now</span>
+        </header>
+        <h2 class="font-title text-title-lg text-on-surface">${msg}</h2>
+        <img src="${selectedImgSrc}" alt="Announcement attachment" class="w-full h-40 object-cover rounded-md border border-outline-variant" />
+      `;
+      feed.prepend(card);
+      document.getElementById('postMessageInput').value = '';
+      composerPanel.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        });
+        chip.classList.add('bg-primary', 'text-on-primary');
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        document.querySelectorAll('.feed-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

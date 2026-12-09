@@ -160,9 +160,7 @@ All commands are prefixed with `.`. Send to the bot's DM or a group where the bo
 |---------|---------|:----------:|-------------|
 | `.help` | `.h` | No | Full help text |
 | `.menu` | `.m` | No | Compact command list |
-| `.ping` | `.p` | No | `ping` → "Pong!" / `ping diag` → resolve all JID variants / `ping blast` → diagnostic send to every JID / `ping raw <jid>` → step-by-step session/send test |
-| `.clearsession` | `.cs`, `.clearsig` | No | Deletes session keys for a contact, then re-establishes |
-| `.cleardb` | `.wipedb`, `.resetdb` | No | Wipes ALL persistent data per number |
+| `.ping` | `.p` | No | Replies "Pong!" |
 | `.testimg` | — | No | Sends a 1×1 transparent GIF |
 | `.time` | — | No | Server time |
 | `.reverse` | `.r` | No | Reverses input text |
@@ -171,6 +169,7 @@ All commands are prefixed with `.`. Send to the bot's DM or a group where the bo
 | `.getpp` | — | No | Profile picture of replied/mentioned user |
 | `.sticker` | `.s` | No | Converts quoted image to WebP sticker |
 | `.toimage` | `.ti` | No | Converts sticker to PNG |
+| `.fx` | — | No | Applies audio effects to a replied voice note |
 | `.runtime` | `.uptime` | No | Bot uptime |
 | `.stats` | — | No | Command stats, group count, memory |
 | `.vv` | — | No | Reveal quoted view-once message |
@@ -525,8 +524,8 @@ Unwraps `viewOnceMessage` in `getMediaType()` so `mediatype` is populated for VV
 │   ├── admin.html             # Admin dashboard
 │   ├── admin-login.html       # Admin login page
 │   ├── manifest.json / sw.js  # PWA support
-│   └── icon.svg               # PWA icon
-├── allowed_numbers.json       # Whitelist of up to 5 numbers (auto-created)
+│   └── logo.png / icon*.png   # CYPHER MD logo and PWA icons
+├── allowed_numbers.json       # Dynamic list of up to 2 current session slots (auto-created)
 ├── warp.conf                  # Pre-generated WARP WireGuard config (also deployable as Render Secret)
 ├── AGENTS.md                  # Custom patch documentation
 ├── .env                       # Environment variables

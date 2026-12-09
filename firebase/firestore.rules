@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function account(uid) {
+      return request.auth != null && request.auth.uid == uid &&
+        request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
+    }
+    function admin() { return request.auth != null && request.auth.token.get('admin', false) == true; }
+    function profile(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function device(key) { return /databases/$(database)/documents/devices/$(key); }
+    function binds(uid, key) {
+      return key is string && key.matches('^[0-9a-f]{64}$') && getAfter(device(key)).data.uid == uid;
+    }
+    function hasAccess(p) {
+      return p.get('status', 'active') == 'active' &&
+        (('planExpiresAt' in p) ? p.planExpiresAt > request.time : p.trialStartedAt + duration.value(30, 'd') > request.time);
+    }
+
+    match /users/{uid} {
+      allow get: if account(uid);
+      // A server timestamp starts the one-time trial. No client writes plan, expiry, role or status.
+      // Initial enrollment requires proof of the app password, including for Google-first accounts.
+      allow create: if account(uid) && request.auth.token.firebase.sign_in_provider == 'password' &&
+        request.resource.data.keys().hasOnly(['email', 'displayName', 'activeDeviceKey', 'trialStartedAt']) &&
+        request.resource.data.email == request.auth.token.email && request.resource.data.displayName is string &&
+        request.resource.data.displayName.size() <= 100 && request.resource.data.trialStartedAt == request.time &&
+        binds(uid, request.resource.data.activeDeviceKey);
+      // Only an admin can clear the previous binding. Rebinding never resets trialStartedAt.
+      allow update: if account(uid) && resource.data.get('activeDeviceKey', null) == null &&
+        resource.data.get('status', 'active') == 'active' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['activeDeviceKey']) &&
+        binds(uid, request.resource.data.activeDeviceKey);
+      allow read, write: if admin();
+    }
+    match /devices/{key} {
+      allow create: if request.auth != null && account(request.auth.uid) && key.matches('^[0-9a-f]{64}$') &&
+        request.resource.data.keys().hasOnly(['uid', 'boundAt', 'model']) && request.resource.data.uid == request.auth.uid &&
+        request.resource.data.model is string && request.resource.data.model.size() <= 150 &&
+        request.resource.data.boundAt == request.time && getAfter(profile(request.auth.uid)).data.activeDeviceKey == key;
+      // A SERVER read of this document is the runtime access check, using Firestore's clock.
+      allow get: if account(resource.data.uid) && get(profile(resource.data.uid)).data.activeDeviceKey == key &&
+        hasAccess(get(profile(resource.data.uid)).data);
+      allow read, write: if admin();
+    }
+    match /payments/{id} {
+      allow read: if account(resource.data.uid) || admin();
+      allow write: if admin();
+    }
+    match /{collection}/{id} {
+      allow read: if collection in ['promos', 'announcements'] && (admin() ||
+        (request.auth != null && account(request.auth.uid) && resource.data.active == true));
+      allow read: if collection in ['plans','config'] && request.auth != null && account(request.auth.uid);
+      allow write: if collection in ['plans','promos','announcements','config'] && admin();
+    }
+  }
+}

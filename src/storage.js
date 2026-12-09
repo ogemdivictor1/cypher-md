@@ -42,15 +42,59 @@ function getType() {
   return dbType;
 }
 
+// The file auth backend issues Promise.all(...) over every key in one call,
+// so a status send to thousands of recipients opens thousands of file handles
+// at once (EMFILE / handle ramp). Chunk reads/writes to a small fixed size.
+function makeBatchedFileKeyStore(keys, batchSize = 40) {
+  const store = {
+    get: async (type, ids) => {
+      const out = {};
+      for (let i = 0; i < ids.length; i += batchSize) {
+        const part = await keys.get(type, ids.slice(i, i + batchSize));
+        if (part) Object.assign(out, part);
+      }
+      return out;
+    },
+    set: async (data) => {
+      const entries = [];
+      for (const category in data) {
+        for (const id in data[category]) entries.push([category, id, data[category][id]]);
+      }
+      for (let i = 0; i < entries.length; i += batchSize) {
+        const chunk = {};
+        for (const [category, id, value] of entries.slice(i, i + batchSize)) {
+          if (!chunk[category]) chunk[category] = {};
+          chunk[category][id] = value;
+        }
+        await keys.set(chunk);
+      }
+    }
+  };
+  if (typeof keys.clear === 'function') store.clear = () => keys.clear();
+  return store;
+}
+
 async function useAuthState(phoneNumber) {
   if (dbType === 'upstash') return impl.useUpstashAuthState(phoneNumber);
   if (dbType === 'postgres') return impl.usePostgresAuthState(phoneNumber);
-  const { useMultiFileAuthState } = require('@lordmega/baileys');
+  const { useMultiFileAuthState, makeCacheableSignalKeyStore } = require('@lordmega/baileys');
   const path = require('path');
   const fs = require('fs');
   const authFolder = path.join(process.cwd(), 'auth_info', phoneNumber);
   if (!fs.existsSync(authFolder)) fs.mkdirSync(authFolder, { recursive: true });
-  return useMultiFileAuthState(authFolder);
+  const result = await useMultiFileAuthState(authFolder);
+  console.log('[TRACE] auth.file folder=' + authFolder);
+  if (result?.state?.keys) {
+    try {
+      const silent = { trace() {}, debug() {}, info() {}, warn() {}, error() {}, child() { return this; } };
+      const batched = makeBatchedFileKeyStore(result.state.keys, 40);
+      result.state.keys = makeCacheableSignalKeyStore(batched, silent);
+      console.log('[TRACE] auth.keys cacheable=on batch=40 folder=' + authFolder);
+    } catch (err) {
+      console.error('[TRACE] auth.keys cacheable=failed error=' + err.message);
+    }
+  }
+  return result;
 }
 
 async function deleteAuthSession(phoneNumber) {
@@ -94,49 +138,15 @@ async function saveBotState(phoneNumber, data) {
   const path = require('path');
   const fs = require('fs');
   const file = path.join(process.cwd(), `vv_data_${phoneNumber.replace(/\D/g, '')}.json`);
-  fs.writeFileSync(file, JSON.stringify(data));
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data));
+  fs.renameSync(tmp, file);
 }
 
 async function deleteContactSession(phoneNumber, targetJid) {
   if (dbType === 'upstash') return impl.deleteContactSession(phoneNumber, targetJid);
   console.log(`[STORAGE] deleteContactSession not supported for ${dbType} (${targetJid})`);
   return 0;
-}
-
-// ── License keys (global store) ──
-// Shape: { "KEYCODE": { number: null | "234...", createdAt: ts } }
-async function loadLicenses() {
-  if (dbType === 'upstash' || dbType === 'postgres') return impl.loadLicenses();
-  const path = require('path');
-  const fs = require('fs');
-  const file = path.join(process.cwd(), 'licenses.json');
-  try {
-    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf-8'));
-  } catch {}
-  return {};
-}
-
-async function saveLicenses(data) {
-  if (dbType === 'upstash' || dbType === 'postgres') return impl.saveLicenses(data);
-  const path = require('path');
-  const fs = require('fs');
-  const file = path.join(process.cwd(), 'licenses.json');
-  fs.writeFileSync(file, JSON.stringify(data));
-}
-
-async function redeemLicense(key, phoneNumber) {
-  if (dbType === 'upstash' || dbType === 'postgres') return impl.redeemLicense(key, phoneNumber);
-  const path = require('path');
-  const fs = require('fs');
-  const file = path.join(process.cwd(), 'licenses.json');
-  try {
-    const data = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : {};
-    const lic = data[key];
-    if (!lic || lic.number) return null;
-    lic.number = phoneNumber;
-    fs.writeFileSync(file, JSON.stringify(data));
-    return { key, number: phoneNumber, days: lic.days || 30 };
-  } catch { return null; }
 }
 
 async function cleanupStaleSessions(activeNumbers) {
@@ -175,7 +185,4 @@ module.exports = {
   saveBotState,
   deleteContactSession,
   cleanupStaleSessions,
-  loadLicenses,
-  saveLicenses,
-  redeemLicense,
 };

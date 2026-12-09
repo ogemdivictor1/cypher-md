@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cypher-md-v1';
-const STATIC_ASSETS = ['/', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'cypher-md-v48';
+const STATIC_ASSETS = ['/', '/manifest.json', '/icon.png', '/logo.png', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/youtube-po.bundle.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

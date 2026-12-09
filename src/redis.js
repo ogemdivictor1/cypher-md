@@ -158,44 +158,4 @@ async function saveBotState(phoneNumber, data) {
   await pipeline.exec();
 }
 
-async function loadLicenses() {
-  try {
-    const keys = await redis.keys('bot:setting:license:*');
-    const out = {};
-    for (const k of keys) {
-      const keyName = k.replace('bot:setting:license:', '');
-      const h = await redis.hgetall(k);
-      if (h) out[keyName] = { number: h.number || null, days: parseInt(h.days, 10) || 30, createdAt: parseInt(h.createdAt, 10) || null };
-    }
-    return out;
-  } catch { return {}; }
-}
-
-async function saveLicenses(data) {
-  for (const [key, v] of Object.entries(data)) {
-    await redis.hset(`bot:setting:license:${key}`, {
-      number: v.number || '',
-      days: v.days || 30,
-      createdAt: v.createdAt || Date.now(),
-    });
-  }
-}
-
-const REDEEM_LICENSE_LUA = `
-if redis.call('EXISTS', KEYS[1]) == 0 then return nil end
-local number = redis.call('HGET', KEYS[1], 'number')
-if number ~= false and number ~= '' then return 'taken' end
-redis.call('HSET', KEYS[1], 'number', ARGV[1])
-return redis.call('HGET', KEYS[1], 'days')
-`;
-
-async function redeemLicense(key, phoneNumber) {
-  try {
-    const res = await redis.eval(REDEEM_LICENSE_LUA, [`bot:setting:license:${key}`], [phoneNumber]);
-    if (res === null || res === undefined) return null;
-    if (res === 'taken') return null;
-    return { key, number: phoneNumber, days: parseInt(res, 10) || 30 };
-  } catch { return null; }
-}
-
-module.exports = { initRedis, useUpstashAuthState, loadSettings, saveSetting, deleteAuthSession, deleteContactSession, getStoredPhoneNumbers, loadBotState, saveBotState, loadLicenses, saveLicenses, redeemLicense, getRedis: () => redis };
+module.exports = { initRedis, useUpstashAuthState, loadSettings, saveSetting, deleteAuthSession, deleteContactSession, getStoredPhoneNumbers, loadBotState, saveBotState, getRedis: () => redis };

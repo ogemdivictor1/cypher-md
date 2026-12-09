@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Profile &amp; Account Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex flex-col gap-gutter-lg p-page-margin">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Profile</h1>
+        </div>
+        <button id="headerLogoutBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sign out" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </button>
+      </header>
+
+      <!-- Rich Identity & Subscription Hero Card -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-primary text-on-primary font-headline text-headline-md inline-flex items-center justify-center shrink-0">
+              <span data-design-text-token="headline-md">U</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cypher Operator</span>
+                <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">operator@cyphermd.app · Infinix X6728B</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription Status Bar -->
+        <div id="planStatusBox" class="rounded-md bg-surface-container border border-outline-variant p-3 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">ACTIVE LICENSE</span>
+            <span id="daysLeftBadge" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">1,000 days left</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+            <div id="licenseBar" class="h-full w-4/5 rounded-full bg-primary"></div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm pt-1">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">All bot modules unlocked</span>
+            <a href="../plans-payment/PlansPayment.html" class="font-label text-label-md text-primary hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Extend Plan</a>
+          </div>
+        </div>
+
+        <!-- Quick Account Metrics -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-1">
+          <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SLOTS</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1 / 2</span>
+          </div>
+          <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PAYMENTS</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+          </div>
+          <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">BUILD</span>
+            <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">0.3.57</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Announcements Preview -->
+      <section class="flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Announcements</h2>
+          <a href="../announcements/Announcements.html" class="font-label text-label-md text-primary hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">View all</a>
+        </header>
+
+        <a href="../announcements/Announcements.html" class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex items-center gap-gutter-md hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqr0Oycim4wkBsJDubBCk1EiqhnDNyYNi3CFGW_B61RpXQkjZf-iPpJPSX9gRLc8GzIdq8UkH2gRAyxkf_CPH9qBeyL8AzFWMI9MHab19SEmDQ9Canq_RaX6WE9sm2q5aTeqzWkqfg7ahAZ95GyGaToZZmJ53ewCoiTYS3fdzcDkrU4OReE8Rl5Ij9Nfz8awqRMn7pZdx0lyzbtn1OFgWX8fSejIHvi8RKxTOzQni-dqAExEJv1Y6M0PWW9GvSEpUDUw" alt="Music search update" class="w-16 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">New version 0.3.54 is live — music search fixes.</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Dec 04, 2026</span>
+          </div>
+        </a>
+
+        <a href="../announcements/Announcements.html" class="rounded-lg bg-surface-container-low border border-outline-variant p-3 flex items-center gap-gutter-md hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg64sAcYci_XOrVECmdOs2Dej-Q7pO5hZj-j8Y82N0JzjCp9g5MTZwf4fb0_S0Ya-VYe1Il5IXiOYCJHsO10qLcf0OXR1GqsX4EpBaUKAEjm2gryaPm-557c7CbPesxDEdiAztmav0-8iYBkQPFgc0NVANs_79mWa4AFO7c5ZVD30wtT99OOyZIKW9vCNqxSmk64vLVLcO_YCBli6BqzlI8ocm3sg83zHfHIpuC9vVREtfK_HJPshGq85wWGMm9qe5foI" alt="Weekend sale promo" class="w-16 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface text-pretty" data-design-text-token="title-md">Weekend sale: 20% off the 30-day plan.</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Dec 05, 2026</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Account Settings Group -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Account</h2>
+
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant divide-y divide-outline-variant overflow-hidden">
+          <a href="../plans-payment/PlansPayment.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Plan &amp; payment</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1000 days left</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">smartphone</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Active device</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Infinix X6728B</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">BOUND</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Payment history</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 payment · ₦2,400</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">App version</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v0.3.57-poc</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Preview Expired Toggle -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Preview expired</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Simulate expired license state</span>
+            </div>
+            <button id="expiredSwitch" data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Preview expired" class="relative inline-flex items-center w-12 h-7 rounded-full bg-surface-container-highest border border-outline-variant p-0.5 transition-colors duration-state-change ease-state-change">
+              <span id="expiredThumb" class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Isolated Destructive Log Out -->
+        <button type="button" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-error/50 transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-md bg-error-container text-on-error-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+            </span>
+            <div class="flex flex-col items-start">
+              <span class="font-title text-title-md text-on-error-container" data-design-text-token="title-md">Log out</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sign out on this phone</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 w-full max-w-[390px] z-30 bg-surface-container-low border-t border-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="../bot-node-dashboard/BotNodeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Node</span>
+      </a>
+      <a href="../announcements/Announcements.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Updates</span>
+      </a>
+      <a href="../sales-promos/SalesPromos.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Promos</span>
+      </a>
+      <a href="../profile-hub/ProfileHub.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const expiredSwitch = document.getElementById('expiredSwitch');
+    const expiredThumb = document.getElementById('expiredThumb');
+    const daysLeftBadge = document.getElementById('daysLeftBadge');
+    const licenseBar = document.getElementById('licenseBar');
+
+    expiredSwitch.addEventListener('click', () => {
+      const isOn = expiredSwitch.getAttribute('aria-checked') === 'true';
+      const next = !isOn;
+      expiredSwitch.setAttribute('aria-checked', String(next));
+      if (next) {
+        expiredSwitch.classList.remove('bg-surface-container-highest');
+        expiredSwitch.classList.add('bg-primary', 'justify-end');
+        expiredThumb.classList.remove('bg-on-surface-variant');
+        expiredThumb.classList.add('bg-on-primary');
+        daysLeftBadge.textContent = '0 days left (Expired)';
+        daysLeftBadge.classList.remove('text-primary');
+        daysLeftBadge.classList.add('text-error');
+        licenseBar.classList.remove('w-4/5', 'bg-primary');
+        licenseBar.classList.add('w-1/12', 'bg-error');
+      } else {
+        expiredSwitch.classList.add('bg-surface-container-highest');
+        expiredSwitch.classList.remove('bg-primary', 'justify-end');
+        expiredThumb.classList.add('bg-on-surface-variant');
+        expiredThumb.classList.remove('bg-on-primary');
+        daysLeftBadge.textContent = '1,000 days left';
+        daysLeftBadge.classList.add('text-primary');
+        daysLeftBadge.classList.remove('text-error');
+        licenseBar.classList.add('w-4/5', 'bg-primary');
+        licenseBar.classList.remove('w-1/12', 'bg-error');
+      }
+    });
+  </script>
+
+
+</body></html>

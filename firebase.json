@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "public": "web/dist",
+    "predeploy": ["npm --prefix web run build"],
+    "ignore": ["**/.*", "**/node_modules/**", "**/*.apk", "runtime.html", "socket.io/**"],
+    "rewrites": [
+      { "source": "/admin", "destination": "/index.html" },
+      { "source": "/admin/**", "destination": "/index.html" }
+    ],
+    "headers": [{ "regex": "^.*-[A-Za-z0-9_-]{8,}[.](js|css)$", "headers": [{ "key": "Cache-Control", "value": "public,max-age=31536000,immutable" }] }]
+  },
+  "firestore": { "rules": "firebase/firestore.rules", "indexes": "firebase/firestore.indexes.json" },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9099 },
+    "firestore": { "host": "127.0.0.1", "port": 8080 },
+    "hosting": { "host": "127.0.0.1", "port": 5000 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

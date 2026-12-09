@@ -1,0 +1,21 @@
+{
+  "name": "cypher-md-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CYPHER MD online gateway: Firebase auth/entitlements, Paystack billing, updates, admin",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod",
+    "check": "node scripts/check.mjs",
+    "gen-keys": "node scripts/gen-entitlement-keys.mjs",
+    "set-admin": "node scripts/set-admin.mjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2"
+  }
+}

@@ -1,0 +1,48 @@
+name: phase1-payload
+
+on:
+  workflow_dispatch:
+
+jobs:
+  payload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install tooling
+        run: sudo apt-get update && sudo apt-get install -y unzip zip binutils
+
+      - name: Fetch nodejs-mobile runtime
+        run: bash poc/scripts/fetch-nodejs-mobile.sh
+
+      - name: Verify 16 KB page alignment
+        run: bash poc/scripts/check-16kb.sh
+
+      - name: Build bot payload
+        run: bash poc/scripts/build-payload.sh
+
+      - name: Host require smoke
+        working-directory: poc/out/payload
+        run: |
+          node --version
+          node -e "require('./src/storage.js'); console.log('storage ok')"
+          node -e "require('./src/session-store.js'); console.log('session-store ok')"
+          node -e "require('./src/session-sweeper.js'); console.log('session-sweeper ok')"
+
+      - name: Upload payload
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-payload
+          path: |
+            poc/out/bot-payload.zip
+            poc/out/payload/manifest.json
+
+      - name: Upload libnode
+        uses: actions/upload-artifact@v4
+        with:
+          name: libnode
+          path: poc/.runtime/extracted/**/libnode.so

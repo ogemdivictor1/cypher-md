@@ -1,0 +1,10 @@
+{
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 19097 },
+    "firestore": { "host": "127.0.0.1", "port": 18087, "websocketPort": 19157 },
+    "hub": { "host": "127.0.0.1", "port": 14407 },
+    "logging": { "host": "127.0.0.1", "port": 14507 },
+    "ui": { "enabled": false }, "singleProjectMode": true
+  }
+}

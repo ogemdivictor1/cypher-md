@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Login Ad Pop-up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Underlying Blank Node Runtime Area -->
+    <main class="flex-1 flex items-center justify-center p-page-margin">
+      <div class="w-full min-h-[640px] rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest/40 flex items-center justify-center p-gutter-lg">
+        <span class="font-mono text-mono-md text-on-surface-variant text-center" data-design-text-token="mono-md">(Node screen shows here)</span>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 w-full max-w-[390px] z-20 bg-surface-container-low border-t border-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="../bot-node-dashboard/BotNodeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-primary-container text-on-primary-container">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dns</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Node</span>
+      </a>
+      <a href="../announcements/Announcements.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Updates</span>
+      </a>
+      <a href="../sales-promos/SalesPromos.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Promos</span>
+      </a>
+      <a href="../profile-hub/ProfileHub.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+    <!-- Login Ad Pop-up Overlay -->
+    <div id="adOverlay" role="dialog" aria-modal="true" aria-labelledby="adModalTitle" class="fixed inset-0 z-40 flex items-center justify-center bg-surface/80 p-page-margin">
+      <article class="w-full max-w-[358px] rounded-xl bg-surface-container border border-primary/60 overflow-hidden flex flex-col">
+        <!-- Ad Visual Header -->
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyAL1W5QdEWQDLJd-BZCicXX5Iuen5X69dCsYShRjfrWsXSwlgYKc_G6Kc1l_DlEOhmcUdMdj5IQHPLNXCajny1tObKF8bbKevwwcipBGK7RwEOJvkE5TjdQgRoxt2RHQSY2X73vH39vVF0gmHUT4wrHhmo-m7aM14lys2adpRnNSIGiyxT7tT5M8WkpbAw2sHeTZsJTzWGlYjcdN1pBHlEpjU8I8shicpsh02ibHoVsPQtWRGYtlSL9k" alt="Weekend flash sale banner" class="w-full h-44 object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/30 to-transparent"></div>
+
+          <!-- Top-left Promo Tag & Top-right Close Button -->
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-gutter-sm">
+            <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">FLASH SALE · 20% OFF</span>
+            <button id="closeAdIconBtn" type="button" aria-label="Close ad pop-up" class="w-9 h-9 rounded-full bg-surface-container-lowest/90 text-on-surface border border-outline-variant inline-flex items-center justify-center hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ad Content & Actions -->
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">LIMITED OFFER</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ends in 10d</span>
+            </div>
+            <h1 id="adModalTitle" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Weekend Sale: 20% Off 30-Day Node</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Renew for ₦2,400 instead of ₦3,000. Discount applies automatically at checkout.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../plans-payment/PlansPayment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs py-3 px-gutter-lg rounded-md bg-primary text-on-primary font-label hover:bg-secondary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+              <span class="text-label-lg" data-design-text-token="label-lg">Claim 20% Off Now</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button id="dismissAdBtn" type="button" class="w-full py-2.5 px-gutter-md rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="text-label-md" data-design-text-token="label-md">Maybe later</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const adOverlay = document.getElementById('adOverlay');
+    const closeAd = () => adOverlay.classList.add('hidden');
+    document.getElementById('closeAdIconBtn').addEventListener('click', closeAd);
+    document.getElementById('dismissAdBtn').addEventListener('click', closeAd);
+  </script>
+
+
+</body></html>

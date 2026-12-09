@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYPHER MD — Plans &amp; Payment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B00',
+        'on-primary': '#140700',
+        'primary-container': '#3B1800',
+        'on-primary-container': '#FFB693',
+        'secondary': '#FFB693',
+        'on-secondary': '#351000',
+        'secondary-container': '#261B16',
+        'on-secondary-container': '#FFDBCC',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#041E2B',
+        'tertiary-container': '#0C2D3E',
+        'on-tertiary-container': '#BAE6FD',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#063729',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1200',
+        'warning-container': '#382304',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#2D0606',
+        'error-container': '#3F1215',
+        'on-error-container': '#FECACA',
+        'background': '#0B0D12',
+        'on-background': '#F3F5F9',
+        'surface': '#0B0D12',
+        'on-surface': '#F3F5F9',
+        'surface-container-lowest': '#07080C',
+        'surface-container-low': '#12151E',
+        'surface-container': '#181C28',
+        'surface-container-high': '#202636',
+        'surface-container-highest': '#2A3145',
+        'on-surface-variant': '#9BA3B8',
+        'outline': '#5D667E',
+        'outline-variant': '#262C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col justify-between pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex flex-col gap-gutter-lg p-page-margin">
+      <!-- Task Flow Header -->
+      <header class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../profile-hub/ProfileHub.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to profile" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Plans &amp; payment</span>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm text-success" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-sm">SECURE</span>
+        </span>
+      </header>
+
+      <!-- Hero Copy & Value Pills -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Choose a plan</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">All plans unlock every bot feature. Only the duration changes.</p>
+        <div class="flex flex-wrap gap-gutter-xs pt-1">
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">24/7 Android Node</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">42+ Plugins</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Priority Support</span>
+        </div>
+      </section>
+
+      <!-- Applied Sale Banner -->
+      <section class="rounded-lg bg-primary-container/50 border border-primary/40 p-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">20%</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weekend sale</span>
+            <span class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Ends in 10d · Auto-applied</span>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success/30 font-label text-label-sm" data-design-text-token="label-sm">APPLIED</span>
+      </section>
+
+      <!-- Interactive Plan Selector -->
+      <section aria-label="Subscription plans" class="flex flex-col gap-gutter-sm">
+        <!-- 1 Day Plan -->
+        <div role="button" tabindex="0" data-plan="1 Day" data-price="₦500" data-discount="-₦0" data-total="₦500" class="plan-card rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="plan-radio w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0"></span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">1 Day</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Quick top-up · 24 hours</span>
+            </div>
+          </div>
+          <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₦500</span>
+        </div>
+
+        <!-- 30 Days Plan (Selected Default) -->
+        <div role="button" tabindex="0" data-plan="30 Days" data-price="₦3,000" data-discount="-₦600" data-total="₦2,400" class="plan-card rounded-lg bg-surface-container border-2 border-primary p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="plan-radio w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">30 Days</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">POPULAR</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Most popular · 30 days</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₦2,400</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="mono-sm">₦3,000</span>
+          </div>
+        </div>
+
+        <!-- 365 Days Plan -->
+        <div role="button" tabindex="0" data-plan="365 Days" data-price="₦25,000" data-discount="-₦7,500" data-total="₦17,500" class="plan-card rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="plan-radio w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0"></span>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">365 Days</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">BEST VALUE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full year · 30% yearly deal</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₦17,500</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="mono-sm">₦25,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Order Breakdown -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Plan</span>
+          <span id="summaryPlan" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">30 Days</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Price</span>
+          <span id="summaryPrice" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₦3,000</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Discount</span>
+          <span id="summaryDiscount" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">-₦600</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Total</span>
+          <span id="summaryTotal" class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₦2,400</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Checkout Dock -->
+    <footer class="fixed bottom-0 w-full max-w-[390px] z-30 bg-surface-container-low border-t border-outline-variant p-page-margin flex flex-col gap-1.5">
+      <button id="checkoutBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary font-label hover:bg-secondary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+        <span id="checkoutLabel" data-design-text-token="label-lg">Continue to secure checkout · ₦2,400</span>
+      </button>
+      <span class="text-center font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Paystack · Instant activation on Infinix X6728B</span>
+    </footer>
+  </div>
+
+  <script>
+    const planCards = document.querySelectorAll('.plan-card');
+    const summaryPlan = document.getElementById('summaryPlan');
+    const summaryPrice = document.getElementById('summaryPrice');
+    const summaryDiscount = document.getElementById('summaryDiscount');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const checkoutLabel = document.getElementById('checkoutLabel');
+
+    planCards.forEach(card => {
+      card.addEventListener('click', () => {
+        planCards.forEach(c => {
+          c.classList.remove('bg-surface-container', 'border-2', 'border-primary');
+          c.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+          const radio = c.querySelector('.plan-radio');
+          radio.classList.remove('border-primary');
+          radio.classList.add('border-outline');
+          radio.innerHTML = '';
+        });
+
+        card.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant');
+        card.classList.add('bg-surface-container', 'border-2', 'border-primary');
+        const radio = card.querySelector('.plan-radio');
+        radio.classList.remove('border-outline');
+        radio.classList.add('border-primary');
+        radio.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>';
+
+        summaryPlan.textContent = card.dataset.plan;
+        summaryPrice.textContent = card.dataset.price;
+        summaryDiscount.textContent = card.dataset.discount;
+        summaryTotal.textContent = card.dataset.total;
+        checkoutLabel.textContent = `Continue to secure checkout · ${card.dataset.total}`;
+      });
+    });
+  </script>
+
+
+</body></html>

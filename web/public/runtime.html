@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CYPHER MD">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>CYPHER MD</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/youtube-po.bundle.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ff6600;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid #ff6600;
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.3);
+            text-align: center;
+        }
+
+        .logo-img {
+            display: block;
+            width: min(160px, 42vw);
+            height: auto;
+            margin: 0 auto 10px;
+            background: transparent;
+            filter: drop-shadow(0 0 12px rgba(255, 102, 0, 0.55));
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: #ff660099;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #111;
+            border: 1px solid #ff6600;
+            border-radius: 8px;
+            color: #ff6600;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            outline: none;
+            margin-bottom: 16px;
+        }
+
+        input::placeholder {
+            color: #ff660055;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff6600;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #ff8833;
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.6);
+        }
+
+        button:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .code-box {
+            margin-top: 24px;
+            padding: 20px;
+            background: #111;
+            border: 1px solid #ff6600;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .code-label {
+            font-size: 0.75rem;
+            color: #ff660099;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .code {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6600;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
+        }
+
+        .session-panel {
+            margin-top: 18px;
+            padding: 14px;
+            background: #111;
+            border: 1px solid #ff6600;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .session-title {
+            font-size: 0.75rem;
+            color: #ff660099;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .session-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 0.72rem;
+        }
+
+        .session-number {
+            flex: 1 1 auto;
+            min-width: 0;
+            white-space: nowrap;
+            word-break: normal;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.72rem;
+        }
+
+        .session-state {
+            font-size: 0.55rem;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .session-state.active { color: #00ff88; }
+        .session-state.connecting, .session-state.pairing, .session-state.stale { color: #ffaa00; }
+        .session-state.inactive, .session-state.repair { color: #ff3333; }
+        .session-empty { text-align: center; color: #ff660099; font-size: 0.8rem; }
+
+        .session-remove {
+            width: auto;
+            margin: 0;
+            padding: 3px 5px;
+            background: transparent;
+            color: #ff6600;
+            border: 1px solid #ff6600;
+            font-size: 0.52rem;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .session-repair, .session-test {
+            width: auto;
+            margin: 0;
+            padding: 3px 5px;
+            background: #ff6600;
+            color: #000;
+            border: 1px solid #ff6600;
+            font-size: 0.52rem;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .session-test {
+            background: transparent;
+            color: #00ff88;
+            border-color: #00ff88;
+        }
+
+
+
+        .session-type {
+            padding: 1px 4px;
+            border: 1px solid #ff660055;
+            border-radius: 999px;
+            color: #ff6600cc;
+            font-size: 0.5rem;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        .type-title {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .type-subtitle {
+            font-size: 0.75rem;
+            color: #ff660099;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .type-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .type-option {
+            padding: 24px 18px;
+            text-align: left;
+            background: #111;
+            border: 1px solid #ff6600;
+            color: #ff6600;
+        }
+
+        .type-option strong {
+            display: block;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+        }
+
+        .type-option span {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #ff660099;
+            font-weight: normal;
+        }
+
+        .back-btn {
+            margin-top: 14px;
+            padding: 10px;
+            background: transparent;
+            color: #ff660099;
+            border: 1px solid #ff660055;
+            font-size: 0.75rem;
+        }
+
+        .pairing-type {
+            margin-bottom: 14px;
+            padding: 10px;
+            border: 1px solid #ff660055;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #ff6600cc;
+        }
+
+        .status {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            min-height: 20px;
+            letter-spacing: 1px;
+        }
+
+        .status.success { color: #00ff88; }
+        .status.error { color: #ff3333; }
+        .status.info { color: #ff6600; }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+          <img class="logo-img" src="/logo.png?v=79" alt="CYPHER MD" draggable="false">
+        <div class="tagline">SEE IT. TOUCH IT. OBTAIN IT.</div>
+
+        <div id="reloadBanner" style="display:none;margin-bottom:14px;padding:12px;border:1px solid #ff6600;border-radius:6px">
+            <div id="reloadText" style="font-size:0.8rem;color:#ff6600;margin-bottom:8px">Former session reloading…</div>
+            <button id="cancelReloadBtn" style="width:100%">CANCEL FORMER SESSION</button>
+        </div>
+
+        <div class="step active" id="dashboardStep">
+            <div class="session-panel">
+                <div class="session-title" id="sessionCount">CONNECTED NUMBERS 0/2</div>
+                <div id="sessionList"><div class="session-empty">No numbers connected</div></div>
+            </div>
+            <button id="addNumberBtn" style="margin-top:14px">CONNECT A NUMBER</button>
+        </div>
+
+        <div class="step" id="accountTypeStep">
+            <div class="type-title">WHAT ARE YOU PAIRING?</div>
+            <div class="type-subtitle">Choose the WhatsApp app on the phone.</div>
+            <div class="type-options">
+                <button class="type-option" data-account-type="normal">
+                    <strong>NORMAL WHATSAPP</strong>
+                    <span>Personal WhatsApp account</span>
+                </button>
+                <button class="type-option" data-account-type="business">
+                    <strong>BUSINESS WHATSAPP</strong>
+                    <span>WhatsApp Business account</span>
+                </button>
+            </div>
+            <button id="typeBackBtn" class="back-btn">BACK</button>
+        </div>
+
+        <div class="step" id="pairingStep">
+            <div class="pairing-type" id="pairingTypeLabel">PAIRING NORMAL WHATSAPP</div>
+            <input type="text" id="phoneInput" placeholder="Enter phone number e.g. 2348012345678" />
+            <button id="connectBtn">CONNECT</button>
+
+            <div class="code-box" id="codeBox">
+                <div class="code-label">PAIRING CODE</div>
+                <div class="code" id="codeDisplay">--------</div>
+            </div>
+
+            <button id="confirmBtn" style="display:none;margin-top:14px" disabled>CHECK LINK NOW</button>
+            <button id="changeTypeBtn" class="back-btn">CHANGE ACCOUNT TYPE</button>
+        </div>
+
+        <div class="status info" id="status">Tap CONNECT A NUMBER to get started</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = `${fontSize}px Courier New`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = Math.random() > 0.5 ? '1' : '0';
+                ctx.fillStyle = Math.random() > 0.8 ? '#ffffff' : '#ff6600';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', resizeCanvas);
+
+        const socket = io();
+        const connectBtn = document.getElementById('connectBtn');
+        const phoneInput = document.getElementById('phoneInput');
+        const codeBox = document.getElementById('codeBox');
+        const codeDisplay = document.getElementById('codeDisplay');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const status = document.getElementById('status');
+        const reloadBanner = document.getElementById('reloadBanner');
+        const reloadText = document.getElementById('reloadText');
+        const cancelReloadBtn = document.getElementById('cancelReloadBtn');
+        const sessionCount = document.getElementById('sessionCount');
+        const sessionList = document.getElementById('sessionList');
+        const dashboardStep = document.getElementById('dashboardStep');
+        const accountTypeStep = document.getElementById('accountTypeStep');
+        const pairingStep = document.getElementById('pairingStep');
+        const addNumberBtn = document.getElementById('addNumberBtn');
+        const typeBackBtn = document.getElementById('typeBackBtn');
+        const changeTypeBtn = document.getElementById('changeTypeBtn');
+        const pairingTypeLabel = document.getElementById('pairingTypeLabel');
+        const typeOptionButtons = [...document.querySelectorAll('[data-account-type]')];
+        let selectedAccountType = 'normal';
+        let reloadingNumber = '';
+
+        function showStep(step) {
+            dashboardStep.classList.toggle('active', step === 'dashboard');
+            accountTypeStep.classList.toggle('active', step === 'type');
+            pairingStep.classList.toggle('active', step === 'pairing');
+        }
+
+        function accountTypeLabel(type) {
+            return type === 'business' ? 'BUSINESS WHATSAPP' : 'NORMAL WHATSAPP';
+        }
+
+        function resetPairingForm() {
+            phoneInput.value = '';
+            codeBox.style.display = 'none';
+            confirmBtn.style.display = 'none';
+            confirmBtn.disabled = true;
+            connectBtn.disabled = false;
+            changeTypeBtn.disabled = false;
+        }
+
+        function beginTypeSelection() {
+            resetPairingForm();
+            showStep('type');
+            status.className = 'status info';
+            status.textContent = 'Choose Normal WhatsApp or Business WhatsApp.';
+        }
+
+        function beginPairing(type) {
+            selectedAccountType = type === 'business' ? 'business' : 'normal';
+            resetPairingForm();
+            pairingTypeLabel.textContent = 'PAIRING ' + accountTypeLabel(selectedAccountType);
+            showStep('pairing');
+            status.className = 'status info';
+            status.textContent = 'Enter the phone number for ' + accountTypeLabel(selectedAccountType).toLowerCase() + '.';
+            phoneInput.focus();
+        }
+
+        function renderSessionState(state) {
+            const max = Number(state.max || state.maxNumbers || 2);
+            let entries = Array.isArray(state.numbers) ? state.numbers.slice() : [];
+            if (!entries.length) {
+                entries = (state.connected || []).map(number => ({ number, connected: true, state: 'active' }));
+                for (const number of state.connecting || []) {
+                    if (!entries.some(entry => entry.number === number)) entries.push({ number, connected: false, state: 'connecting' });
+                }
+            }
+            const activeCount = entries.filter(entry => entry.connected || entry.state === 'active').length;
+            sessionCount.textContent = `CONNECTED NUMBERS ${activeCount}/${max}`;
+            addNumberBtn.textContent = entries.length >= max ? 'MAX NUMBERS CONNECTED' : 'CONNECT A NUMBER';
+            addNumberBtn.disabled = entries.length >= max;
+            sessionList.textContent = '';
+            if (!entries.length) {
+                const empty = document.createElement('div');
+                empty.className = 'session-empty';
+                empty.textContent = 'No numbers connected';
+                sessionList.appendChild(empty);
+                return;
+            }
+            for (const entry of entries) {
+                const row = document.createElement('div');
+                row.className = 'session-row';
+
+                const number = document.createElement('span');
+                number.className = 'session-number';
+                number.textContent = entry.number;
+
+                const typeBadge = document.createElement('span');
+                typeBadge.className = 'session-type';
+                typeBadge.textContent = entry.accountType === 'business' ? 'BUSINESS' : 'NORMAL';
+
+                const label = document.createElement('span');
+                const stateName = entry.state || (entry.connected ? 'active' : 'inactive');
+                label.className = 'session-state ' + stateName;
+                label.textContent = stateName.toUpperCase();
+
+                const remove = document.createElement('button');
+                remove.className = 'session-remove';
+                remove.textContent = 'REMOVE';
+                remove.addEventListener('click', () => {
+                    remove.disabled = true;
+                    status.className = 'status info';
+                    status.textContent = 'Removing ' + entry.number + '...';
+                    socket.emit('unpair-number', entry.number);
+                });
+
+                row.appendChild(number);
+                row.appendChild(typeBadge);
+                row.appendChild(label);
+                if (stateName === 'stale' || stateName === 'repair') {
+                    const repair = document.createElement('button');
+                    repair.className = 'session-repair';
+                    repair.textContent = 'RE-LINK';
+                    repair.addEventListener('click', () => {
+                        repair.disabled = true;
+                        status.className = 'status info';
+                        status.textContent = 'Preparing fresh link for ' + entry.number + '...';
+                        socket.emit('repair-number', entry.number);
+                    });
+                    row.appendChild(repair);
+                } else if (stateName === 'active') {
+                    // TEST button intentionally removed from the dashboard.
+                }
+                row.appendChild(remove);
+                sessionList.appendChild(row);
+            }
+        }
+
+        addNumberBtn.addEventListener('click', () => {
+            if (addNumberBtn.disabled) return;
+            beginTypeSelection();
+        });
+
+        for (const button of typeOptionButtons) {
+            button.addEventListener('click', () => beginPairing(button.dataset.accountType));
+        }
+
+        typeBackBtn.addEventListener('click', () => showStep('dashboard'));
+
+        changeTypeBtn.addEventListener('click', () => {
+            if (changeTypeBtn.disabled) return;
+            beginTypeSelection();
+        });
+
+        cancelReloadBtn.addEventListener('click', () => {
+            if (!reloadingNumber) return;
+            cancelReloadBtn.disabled = true;
+            status.className = 'status info';
+            status.textContent = 'Cancelling former session...';
+            socket.emit('cancel-former-session', reloadingNumber);
+        });
+
+        connectBtn.addEventListener('click', () => {
+            const phoneNumber = phoneInput.value.trim();
+            if (!phoneNumber) {
+                status.className = 'status error';
+                status.textContent = 'Please enter a phone number';
+                return;
+            }
+            connectBtn.disabled = true;
+            changeTypeBtn.disabled = true;
+            status.className = 'status info';
+            status.textContent = 'Requesting pairing code for ' + accountTypeLabel(selectedAccountType).toLowerCase() + '...';
+            socket.emit('request-code', { number: phoneNumber, accountType: selectedAccountType });
+        });
+
+        socket.on('pairing-code', (code) => {
+            codeBox.style.display = 'block';
+            codeDisplay.textContent = code;
+            status.className = 'status info';
+            status.textContent = 'Enter this code in ' + accountTypeLabel(selectedAccountType) + ' > Linked Devices. Linking is detected automatically.';
+            confirmBtn.style.display = 'block';
+            confirmBtn.disabled = false;
+            changeTypeBtn.disabled = true;
+        });
+
+        socket.on('health-test-result', (result) => {
+            if (result?.ok) {
+                status.className = 'status info';
+                status.textContent = 'Test sent. Reply .ping in WhatsApp within 30 seconds. If you get no reply, tap RE-LINK.';
+            } else {
+                status.className = 'status error';
+                status.textContent = result?.message || 'Health test failed.';
+            }
+        });
+
+        socket.on('repairing', (number) => {
+            if (number) phoneInput.value = number;
+            status.className = 'status info';
+            status.textContent = 'Re-linking ' + number + '. A fresh pairing code will appear shortly.';
+        });
+
+        socket.on('pairing-started', (number) => {
+            if (number) phoneInput.value = number;
+            reloadBanner.style.display = 'none';
+            codeBox.style.display = 'none';
+            confirmBtn.style.display = 'none';
+            changeTypeBtn.disabled = true;
+            showStep('pairing');
+            status.className = 'status info';
+            status.textContent = 'Requesting pairing code...';
+            connectBtn.disabled = true;
+        });
+
+        socket.on('checking-code', (msg) => {
+            status.className = 'status info';
+            status.textContent = msg;
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            confirmBtn.disabled = true;
+            status.className = 'status info';
+            status.textContent = 'Checking WhatsApp link...';
+            socket.emit('confirm-code', phoneInput.value.trim());
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && confirmBtn.style.display === 'block' && !confirmBtn.disabled) {
+                confirmBtn.click();
+            }
+        });
+
+        socket.on('code-ready', (msg) => {
+            status.className = 'status info';
+            status.textContent = msg;
+        });
+
+        socket.on('paired', (msg) => {
+            status.className = 'status info';
+            status.textContent = '⏳ Session saved, starting bot...';
+        });
+
+        function showReload(number) {
+            reloadingNumber = number || '';
+            reloadBanner.style.display = 'block';
+            reloadText.textContent = 'Former session reloading for ' + number + '…';
+            if (!pairingStep.classList.contains('active') && !accountTypeStep.classList.contains('active')) {
+                showStep('dashboard');
+            }
+            if (pairingStep.classList.contains('active') || accountTypeStep.classList.contains('active')) return;
+            status.className = 'status info';
+            status.textContent = 'Former session reloading — you can cancel to connect a different number';
+        }
+
+        socket.on('session-reloading', showReload);
+
+        socket.on('session-cancelled', () => {
+            reloadingNumber = '';
+            reloadBanner.style.display = 'none';
+            cancelReloadBtn.disabled = false;
+            resetPairingForm();
+            showStep('dashboard');
+            status.className = 'status info';
+            status.textContent = 'Former session cancelled. You can connect a new number.';
+        });
+
+        function markConnected(number) {
+            reloadingNumber = '';
+            reloadBanner.style.display = 'none';
+            if (pairingStep.classList.contains('active') || accountTypeStep.classList.contains('active')) return;
+            connectBtn.disabled = false;
+            status.className = 'status success';
+            status.textContent = '✅ WhatsApp Connected Successfully!';
+            codeBox.style.display = 'none';
+            confirmBtn.style.display = 'none';
+            showStep('dashboard');
+        }
+
+        socket.on('connected', () => markConnected());
+
+        socket.on('bot-started', (message) => {
+            selectedAccountType = 'normal';
+            reloadingNumber = '';
+            resetPairingForm();
+            reloadBanner.style.display = 'none';
+            showStep('dashboard');
+            status.className = 'status success';
+            status.textContent = message || 'Bot started successfully';
+        });
+
+        socket.on('connection-state', (state) => {
+            renderSessionState(state);
+            const unhealthy = (state.numbers || []).find(entry => entry.state === 'repair' || entry.state === 'stale');
+            if (unhealthy) {
+                status.className = unhealthy.state === 'repair' ? 'status error' : 'status info';
+                status.textContent = unhealthy.state === 'repair'
+                    ? 'Session needs re-linking for ' + unhealthy.number + '. Tap RE-LINK.'
+                    : 'Session looks stale for ' + unhealthy.number + '. If commands stop, tap RE-LINK.';
+                return;
+            }
+            const live = (state.connected || [])[0];
+            if (live) {
+                markConnected(live);
+                return;
+            }
+            for (const number of state.connecting || []) showReload(number);
+        });
+
+        socket.on('number-removed', (number) => {
+            reloadingNumber = '';
+            resetPairingForm();
+            showStep('dashboard');
+            status.className = 'status info';
+            status.textContent = 'Removed ' + number + '. You can connect a new number now.';
+        });
+
+        setInterval(async () => {
+            try {
+                const response = await fetch('/status?android=1');
+                const data = await response.json();
+                renderSessionState({ numbers: data.numbers || data.connections || [], max: data.maxNumbers || 2 });
+                const unhealthy = (data.numbers || []).find(entry => entry.state === 'repair' || entry.state === 'stale');
+                if (unhealthy) {
+                    status.className = unhealthy.state === 'repair' ? 'status error' : 'status info';
+                    status.textContent = unhealthy.state === 'repair'
+                        ? 'Session needs re-linking for ' + unhealthy.number + '. Tap RE-LINK.'
+                        : 'Session looks stale for ' + unhealthy.number + '. If commands stop, tap RE-LINK.';
+                    connectBtn.disabled = false;
+                    return;
+                }
+                const live = (data.connections || []).find(entry => entry.connected);
+                if (live) markConnected(live.number);
+                else if (status.classList.contains('success')) {
+                    status.className = 'status info';
+                    status.textContent = '�s���? No active WhatsApp session';
+                    connectBtn.disabled = false;
+                }
+            } catch (_) {}
+        }, 3000);
+
+        socket.on('disconnected', (msg) => {
+            status.className = 'status info';
+            status.textContent = '⚠️ ' + msg;
+        });
+
+        socket.on('logged-out', (msg) => {
+            status.className = 'status error';
+            status.textContent = '❌ Logged out. Refresh to reconnect.';
+            connectBtn.disabled = false;
+        });
+
+        socket.on('error', (msg) => {
+            status.className = 'status error';
+            status.textContent = '❌ ' + msg;
+            connectBtn.disabled = false;
+            changeTypeBtn.disabled = false;
+            cancelReloadBtn.disabled = false;
+        });
+
+        // ── PWA: register service worker ──
+        if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('android')) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+
+        // ── PWA: install prompt ──
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.createElement('button');
+            installBtn.id = 'installBtn';
+            installBtn.textContent = 'INSTALL APP';
+            installBtn.style.marginTop = '16px';
+            installBtn.style.background = '#222';
+            installBtn.style.color = '#ff6600';
+            installBtn.style.border = '1px solid #ff6600';
+            document.querySelector('.container').appendChild(installBtn);
+            installBtn.addEventListener('click', async () => {
+                installBtn.disabled = true;
+                installBtn.textContent = 'INSTALLING...';
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                installBtn.textContent = outcome === 'accepted' ? '✓ INSTALLED' : '✗ DECLINED';
+                setTimeout(() => installBtn.remove(), 2000);
+                deferredPrompt = null;
+            });
+        });
+    </script>
+</body>
+</html>
