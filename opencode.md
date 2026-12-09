@@ -2727,19 +2727,29 @@ ode --check src/bot.js OK; git diff --check only CRLF warnings. Restarted as nod
 - **Scope:** Owner requested the website source push only. Use `website` based on the fetched GitHub `origin/main`, isolated from the working `main` and its three unpublished bot commits. Bundle Vite's production assets inside `web/` and check a clean website build before pushing.
 - **Remote check:** Fetch of `ogemdivictor1/cypher-md` succeeded. Noninteractive dry-run push returned `fatal: Cannot prompt because user interactivity has been disabled` / `terminal prompts disabled`; an authorized GitHub account is needed for writes.
 
-### 2026-12-09 — PRE — Push full system to ogemdivictor1/cypher-md-main
+### 2026-12-09 ï¿½ PRE ï¿½ Push full system to ogemdivictor1/cypher-md-main
 - **Phase/task:** Repository delivery (app + website + bot + cloud).
 - **What:** Owner supplied a GitHub PAT and asked to push all relevant files to the private repo `ogemdivictor1/cypher-md-main`. Harden `.gitignore` (contacts DB/WAL, view-once media, Android `.cxx`, APK/AAB, `warp.conf`), stage the full source, exclude secrets, commit, and force-push `main` (target repo was an empty README init).
 - **Files touched:** `.gitignore`, new commit over `main`, `opencode.md`.
 - **Blockers/notes:** Never log or commit the PAT; remove tracked `warp.conf` because it held a WARP private key.
 
-### 2026-12-09 — POST — Full system pushed to cypher-md-main
+### 2026-12-09 ï¿½ POST ï¿½ Full system pushed to cypher-md-main
 - **Result:** Committed `241` files (Android app, `web/`, `cloud/`, `firebase/`, `src/`, `poc/`, docs) and force-pushed to `ogemdivictor1/cypher-md-main` `main`. Removed tracked `warp.conf` in a follow-up commit (`chore: stop tracking warp.conf`). Verified remote top level (23 entries) and HEAD `51ef631`. `warp.conf` no longer present at tip; it remains in earlier history and should be rotated if that config was live.
 - **Excluded by `.gitignore`:** `.env`, `auth_info/`, `vv_data_*.json`, `allowed_numbers.json`, `licenses.json`, `contacts_*.db*`, `viewonce_media/`, `status_media/`, runtime logs, `google-services.json`, `local.properties`, `poc/out/`, `poc/.runtime/`, `node_modules/`, built APKs/payloads.
 - **Next:** Rotate the exposed WARP key, optionally scrub `warp.conf` from history, then continue cloud go-live and Kotlin client wiring.
 
-### 2026-12-09 — POST — Curated repo to app + bot + website only
+### 2026-12-09 ï¿½ POST ï¿½ Curated repo to app + bot + website only
 - **Change:** Rebuilt `ogemdivictor1/cypher-md-main` `main` from an orphan branch with only: `src/`, `public/`, `package.json`/`package-lock.json`, `assets/`, `scripts/download-warp.js` (bot + local dashboard), `poc/android*` + `poc/scripts` + `poc/youtube-po.browser.js` (Android app + payload build), `web/` + `firebase.json` + `firebase/{firestore.rules,firestore.indexes.json,README.md}` (download site + Firebase hosting), `README.md`, `.gitignore`.
 - **Removed from the repo (still kept locally on `main`):** `cloud/`, `deploy/`, `templates/`, `ui-implementation/`, `poc/ci/`, `poc/ONLINE_ARCHITECTURE.md`, `AGENTS.md`, `opencode.md`, `Dockerfile`, `fly.toml`, `.dockerignore`, `.github/`, `file_*.png`, extra `firebase/` emulator files.
 - **Result:** Remote HEAD `540b2e1` (single curated commit, forced). Local `main` retains full history; remote no longer contains secrets or the removed folders.
 - **Next:** Add a production build/signing workflow and keep deployment-only artifacts out of this repo.
+
+### 2026-12-09 â€” PRE â€” Repo polish and better structure
+- **What:** Owner asked what important files were missing and to structure the repo better. Confirmed no Gradle wrapper, LICENSE, `.gitattributes`, `.editorconfig`, `.nvmrc`, or root `.env.example` existed; root README was stale (claimed 5 numbers, described only the bot).
+- **Decisions:** Polish in place (no path-breaking move), include `AGENTS.md` + `opencode.md` in the private repo, proprietary license.
+
+### 2026-12-09 â€” POST â€” Repo polished; curated repo updated
+- **Delivered:** Generated Gradle 8.9 wrapper in `poc/android` (`gradlew`, `gradlew.bat`, `gradle/wrapper/*`), added `.gitattributes`, `.editorconfig`, `.nvmrc` (Node 24 + `engines >=22.12`), `.env.example` (all env vars, no secrets), proprietary `LICENSE`, and rewrote root `README.md` as a monorepo guide (bot + Android + website + Firebase, 2-number limit, re-apply-patches warning). Marked `gradlew` and `*.sh` executable. Added `poc/README.md` build contract to the curated set.
+- **Pushed:** Rebuilt the orphan curated tree from `HEAD` (160 files) and force-pushed `ogemdivictor1/cypher-md-main` `main`. Included `AGENTS.md` and `opencode.md`; excluded secrets/build artifacts and `poc/ci`.
+- **Verified:** Remote HEAD via `ls-remote`, wrapper blob mode `100755`, forbidden-file scan clean (`.env`, `warp.conf`, `google-services.json`, `local.properties`, auth/session/DB, `node_modules`, build dirs).
+- **Notes:** `poc/scripts/build-payload.sh` only verifies patch markers â€” `npm ci`/`npm update` still wipes the `node_modules` patches, so follow `AGENTS.md` before building.
