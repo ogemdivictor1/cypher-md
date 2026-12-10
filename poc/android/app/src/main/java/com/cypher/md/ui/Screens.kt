@@ -681,7 +681,8 @@ fun PromosScreen(offers: PublishedFeed<Sale>, onOpenPlans: () -> Unit) {
             artKey = sales.firstOrNull()?.art ?: "",
             category = AnnouncementCategory.PROMO,
             modifier = Modifier.fillMaxWidth().height(190.dp),
-            corner = 24.dp
+            corner = 24.dp,
+            scrim = true
         ) {
             Column(
                 modifier = Modifier
@@ -750,7 +751,7 @@ private fun PromoDealCard(sale: Sale, onOpenPlans: () -> Unit) {
             .background(CypherColors.SurfaceContainer)
             .border(1.dp, accent.copy(alpha = 0.4f), CypherShapes.lg)
     ) {
-        if (sale.art.isNotBlank()) ArtworkBanner(
+        ArtworkBanner(
             artKey = sale.art,
             category = AnnouncementCategory.PROMO,
             modifier = Modifier.fillMaxWidth().height(110.dp),
@@ -931,6 +932,7 @@ private fun ArtworkBanner(
     category: AnnouncementCategory,
     modifier: Modifier = Modifier,
     corner: Dp = 12.dp,
+    scrim: Boolean = false,
     content: @Composable BoxScope.() -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -946,7 +948,7 @@ private fun ArtworkBanner(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()
             )
-            Box(
+            if (scrim) Box(
                 modifier = Modifier.matchParentSize().background(
                     Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f)))
                 )

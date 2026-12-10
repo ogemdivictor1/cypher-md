@@ -8,7 +8,9 @@ export const artworks = [
   { key: 'independence_day_sale', label: 'Independence day sale' },
   { key: 'muslim_celebrations_eid_ramadan', label: 'Eid / Ramadan' },
   { key: 'new_year_sale', label: 'New year sale' },
-  { key: 'thanksgiving_sale', label: 'Thanksgiving sale' }
+  { key: 'thanksgiving_sale', label: 'Thanksgiving sale' },
+  { key: 'release', label: 'Announcements banner' },
+  { key: 'maintenance', label: 'Maintenance banner' }
 ] as const;
 export const artworkKeys = artworks.map(a => a.key);
 export const targets: Record<string, string> = { all: 'All plans', day_1: '1 day', week_7: '7 days', biweek_14: '14 days', month_30: '30 days', year_365: '365 days' };
