@@ -1,6 +1,7 @@
 package com.cypher.md.ui
 
 import android.os.Build
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +55,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -63,6 +65,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -70,6 +75,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
 import com.cypher.md.BuildConfig
 import com.cypher.md.ui.theme.CypherColors
 import com.cypher.md.ui.theme.CypherShapes
@@ -314,10 +320,11 @@ private fun AnnouncementPreviewRow(announcement: Announcement, onClick: () -> Un
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        BannerArt(
-            colors = announcementGradient(announcement.category),
-            icon = announcementIcon(announcement.category),
-            modifier = Modifier.width(64.dp).height(48.dp).clip(CypherShapes.md)
+        ArtworkBanner(
+            artKey = announcement.art,
+            category = announcement.category,
+            modifier = Modifier.width(64.dp).height(48.dp),
+            corner = 8.dp
         )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -342,7 +349,7 @@ private fun PromoRow(sale: Sale, onOpenPlans: () -> Unit) {
         Text("${sale.percentOff}%", style = CypherType.headlineMd, color = CypherColors.Primary, modifier = Modifier.width(50.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(sale.label, style = CypherType.titleMd, color = CypherColors.OnSurface)
-            Text("Ends in ${daysUntil(sale.endsAt)}d · auto-applied", style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
+            Text("Ends in ${daysUntil(sale.endsAt)}d · ${sale.subtitle}", style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
         }
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = CypherColors.OnSurfaceVariant, modifier = Modifier.size(18.dp))
     }
@@ -670,24 +677,12 @@ fun PromosScreen(offers: PublishedFeed<Sale>, onOpenPlans: () -> Unit) {
         Spacer(Modifier.height(16.dp))
 
         FeedNotice(offers, "No active promos right now.")
-        if (sales.isNotEmpty()) Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(190.dp)
-                .clip(CypherShapes.xl)
-                .background(
-                    Brush.linearGradient(
-                        listOf(Color(0xFF6B2A00), CypherColors.PrimaryContainer, CypherColors.SurfaceLow)
-                    )
-                )
-                .border(1.dp, CypherColors.Primary.copy(alpha = 0.5f), CypherShapes.xl)
+        if (sales.isNotEmpty()) ArtworkBanner(
+            artKey = sales.firstOrNull()?.art ?: "",
+            category = AnnouncementCategory.PROMO,
+            modifier = Modifier.fillMaxWidth().height(190.dp),
+            corner = 24.dp
         ) {
-            Icon(
-                Icons.Filled.LocalOffer,
-                contentDescription = null,
-                tint = Color.White.copy(alpha = 0.12f),
-                modifier = Modifier.align(Alignment.BottomEnd).size(150.dp)
-            )
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
@@ -720,6 +715,30 @@ fun PromosScreen(offers: PublishedFeed<Sale>, onOpenPlans: () -> Unit) {
 }
 
 @Composable
+private fun CountdownLabel(endsAt: Long) {
+    var now by remember(endsAt) { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(endsAt) {
+        while (true) {
+            now = System.currentTimeMillis()
+            if (now >= endsAt) break
+            delay(1000L)
+        }
+    }
+    val left = (endsAt - now).coerceAtLeast(0L) / 1000L
+    val d = left / 86400L
+    val h = (left % 86400L) / 3600L
+    val m = (left % 3600L) / 60L
+    val s = left % 60L
+    val text = when {
+        left <= 0L -> "Ended"
+        d > 0 -> "Ends in ${d}d ${h}h ${m}m"
+        h > 0 -> "Ends in ${h}h ${m}m ${s}s"
+        else -> "Ends in ${m}m ${s}s"
+    }
+    Text(text, style = CypherType.monoSm, color = CypherColors.OnSurfaceVariant)
+}
+
+@Composable
 private fun PromoDealCard(sale: Sale, onOpenPlans: () -> Unit) {
     val plan = PLANS.find { it.id == sale.appliesTo }
     val accent = CypherColors.Primary
@@ -730,30 +749,46 @@ private fun PromoDealCard(sale: Sale, onOpenPlans: () -> Unit) {
             .clip(CypherShapes.lg)
             .background(CypherColors.SurfaceContainer)
             .border(1.dp, accent.copy(alpha = 0.4f), CypherShapes.lg)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Pill(
-                        text = sale.id,
-                        fg = CypherColors.OnPrimaryContainer,
-                        bg = CypherColors.PrimaryContainer
-                    )
-                    Text("Ends in ${daysUntil(sale.endsAt)}d", style = CypherType.monoSm, color = CypherColors.OnSurfaceVariant)
+        if (sale.art.isNotBlank()) ArtworkBanner(
+            artKey = sale.art,
+            category = AnnouncementCategory.PROMO,
+            modifier = Modifier.fillMaxWidth().height(110.dp),
+            corner = 0.dp
+        )
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(sale.label, style = CypherType.headlineMd, color = CypherColors.OnSurface)
+                    Text("Eligible: ${sale.subtitle}", style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
+                    CountdownLabel(sale.endsAt)
                 }
-                Text(sale.label, style = CypherType.headlineMd, color = CypherColors.OnSurface)
-                Text(sale.subtitle, style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
+                Column(horizontalAlignment = Alignment.End) {
+                    Text("${sale.percentOff}%", style = CypherType.displayLgMobile, color = accent)
+                    Text("OFF", style = CypherType.labelSm, color = CypherColors.OnSurfaceVariant)
+                }
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text("${sale.percentOff}%", style = CypherType.displayLgMobile, color = accent)
-                Text("OFF", style = CypherType.labelSm, color = CypherColors.OnSurfaceVariant)
-            }
-        }
 
-        if (plan != null) KeyValueRow(plan.name, money(discountedPrice(plan, sale)), accent)
-        PrimaryButton("View eligible plans", icon = Icons.AutoMirrored.Filled.ArrowForward, onClick = onOpenPlans)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Pill(
+                    text = if (sale.maxUses > 0) "${sale.uses} of ${sale.maxUses} buyers" else "Unlimited buyers",
+                    fg = CypherColors.OnSurface,
+                    bg = CypherColors.SurfaceLow,
+                    border = CypherColors.OutlineVariant
+                )
+                if (sale.maxUses > 0) Pill(
+                    text = "${(sale.maxUses - sale.uses).coerceAtLeast(0)} left",
+                    fg = CypherColors.OnPrimaryContainer,
+                    bg = CypherColors.PrimaryContainer
+                )
+            }
+
+            if (plan != null) KeyValueRow(plan.name, money(discountedPrice(plan, sale)), accent)
+            PrimaryButton("View eligible plans", icon = Icons.AutoMirrored.Filled.ArrowForward, onClick = onOpenPlans)
+        }
     }
 }
 
@@ -762,7 +797,12 @@ private fun PromoDealCard(sale: Sale, onOpenPlans: () -> Unit) {
 // ---------------------------------------------------------------------------
 
 @Composable
-fun AnnouncementsScreen(posts: PublishedFeed<Announcement>) {
+fun AnnouncementsScreen(
+    posts: PublishedFeed<Announcement>,
+    offers: PublishedFeed<Sale>,
+    onOpenPlans: () -> Unit,
+    onOpenPromos: () -> Unit
+) {
     var filter by remember { mutableStateOf<AnnouncementCategory?>(null) }
 
     Column(
@@ -779,7 +819,7 @@ fun AnnouncementsScreen(posts: PublishedFeed<Announcement>) {
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -788,6 +828,20 @@ fun AnnouncementsScreen(posts: PublishedFeed<Announcement>) {
             FilterChip("Releases", filter == AnnouncementCategory.RELEASE) { filter = AnnouncementCategory.RELEASE }
             FilterChip("Promos", filter == AnnouncementCategory.PROMO) { filter = AnnouncementCategory.PROMO }
             FilterChip("System", filter == AnnouncementCategory.MAINTENANCE) { filter = AnnouncementCategory.MAINTENANCE }
+        }
+
+        if (filter == null || filter == AnnouncementCategory.PROMO) {
+            Spacer(Modifier.height(14.dp))
+            SectionTitle("Sales & promos", actionLabel = "View all", onAction = onOpenPromos)
+            Spacer(Modifier.height(8.dp))
+            FeedNotice(offers, "No active promos right now.")
+            val shownOffers = if (filter == AnnouncementCategory.PROMO) offers.items else offers.items.take(2)
+            shownOffers.forEach { sale ->
+                PromoRow(sale, onOpenPlans)
+                Spacer(Modifier.height(8.dp))
+            }
+            Spacer(Modifier.height(6.dp))
+            HorizontalDivider(color = CypherColors.OutlineVariant)
         }
 
         Spacer(Modifier.height(14.dp))
@@ -857,13 +911,11 @@ private fun AnnouncementCard(announcement: Announcement) {
             Text(formatDate(announcement.createdAt), style = CypherType.monoSm, color = CypherColors.OnSurfaceVariant)
         }
         Text(announcement.title, style = CypherType.titleLg, color = CypherColors.OnSurface)
-        if (announcement.category != AnnouncementCategory.MAINTENANCE) {
-            BannerArt(
-                colors = announcementGradient(announcement.category),
-                icon = announcementIcon(announcement.category),
-                modifier = Modifier.fillMaxWidth().height(150.dp)
-            )
-        }
+        ArtworkBanner(
+            artKey = announcement.art,
+            category = announcement.category,
+            modifier = Modifier.fillMaxWidth().height(150.dp)
+        )
         Text(announcement.message, style = CypherType.bodyMd, color = CypherColors.OnSurfaceVariant)
     }
 }
@@ -871,6 +923,46 @@ private fun AnnouncementCard(announcement: Announcement) {
 // ---------------------------------------------------------------------------
 // Shared bits
 // ---------------------------------------------------------------------------
+
+/** Renders an artwork image embedded in the APK (drawable `art_<key>`) with text drawn on top. */
+@Composable
+private fun ArtworkBanner(
+    artKey: String,
+    category: AnnouncementCategory,
+    modifier: Modifier = Modifier,
+    corner: Dp = 12.dp,
+    content: @Composable BoxScope.() -> Unit = {}
+) {
+    val context = LocalContext.current
+    val key = artKey.ifBlank { category.name.lowercase() }.trim().lowercase()
+    val resId = remember(key) {
+        context.resources.getIdentifier("art_$key", "drawable", context.packageName)
+    }
+    Box(modifier = modifier.clip(RoundedCornerShape(corner))) {
+        if (resId != 0) {
+            Image(
+                painter = painterResource(resId),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize()
+            )
+            Box(
+                modifier = Modifier.matchParentSize().background(
+                    Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f)))
+                )
+            )
+        } else {
+            Box(modifier = Modifier.matchParentSize().background(Brush.linearGradient(announcementGradient(category))))
+            Icon(
+                imageVector = announcementIcon(category),
+                contentDescription = null,
+                tint = Color.White.copy(alpha = 0.14f),
+                modifier = Modifier.align(Alignment.BottomEnd).size(120.dp).padding(8.dp)
+            )
+        }
+        content()
+    }
+}
 
 private fun announcementGradient(category: AnnouncementCategory): List<Color> = when (category) {
     AnnouncementCategory.RELEASE -> listOf(Color(0xFF12405A), Color(0xFF0C2D3E))

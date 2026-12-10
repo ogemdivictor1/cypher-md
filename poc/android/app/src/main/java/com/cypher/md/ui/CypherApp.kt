@@ -158,7 +158,7 @@ fun CypherApp(
                 AccountStage.Ready -> if (profile != null) {
                     if (active && !overlayGranted) OverlayPermissionGate(onRequestOverlay) else {
                         val posts = rememberPosts(profile.uid, overlay == null && (tab == Tab.Updates || tab == Tab.Profile))
-                        val offers = rememberOffers(profile.uid, overlay == Overlay.Plans || (overlay == null && (tab == Tab.Promos || tab == Tab.Profile)))
+                        val offers = rememberOffers(profile.uid, overlay == Overlay.Plans || (overlay == null && (tab == Tab.Promos || tab == Tab.Profile || tab == Tab.Updates)))
                         ShellContent(tab, profile.name, profile.email, profile.plan, max(0L, ceil((profile.expiresAt - now).toDouble() / DAY_MS).toLong()),
                             profile.expiresAt, emptyList(), posts, offers, active, state.googleLinked, state.message, { onGoogle(true) },
                             { tab = it }, { overlay = Overlay.Plans }, { overlay = Overlay.Logout })
@@ -217,7 +217,7 @@ private fun ShellContent(
             if (tab != Tab.Node) {
                 Box(modifier = Modifier.fillMaxSize().background(CypherColors.Background)) {
                     when (tab) {
-                        Tab.Updates -> AnnouncementsScreen(posts)
+                        Tab.Updates -> AnnouncementsScreen(posts, offers, onOpenPlans = onOpenPlans, onOpenPromos = { onSelectTab(Tab.Promos) })
                         Tab.Promos -> PromosScreen(offers, onOpenPlans = onOpenPlans)
                         Tab.Profile -> ProfileScreen(
                             name = name,

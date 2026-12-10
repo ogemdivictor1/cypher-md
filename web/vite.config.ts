@@ -58,7 +58,7 @@ function portalAssets(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), portalAssets()], publicDir: 'static',
+  plugins: [react(), portalAssets()], publicDir: 'public',
   server: { host: '127.0.0.1', port: 3000, strictPort: true, fs: { allow: [file('./')] } },
   preview: { host: '127.0.0.1' }
 });

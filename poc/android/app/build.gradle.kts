@@ -21,8 +21,8 @@ android {
         applicationId = "com.cypher.md"
         minSdk = 24
         targetSdk = 35
-        versionCode = 102
-        versionName = "0.3.76-poc"
+        versionCode = 104
+        versionName = "0.3.78-poc"
         buildConfigField("boolean", "AUTH_EMULATOR", "false")
         buildConfigField("String", "AUTH_LINK_HOST", "\"$authLinkHost\"")
         manifestPlaceholders["authLinkHost"] = authLinkHost

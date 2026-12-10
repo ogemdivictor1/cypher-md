@@ -26,7 +26,10 @@ data class Sale(
     val percentOff: Int,
     val appliesTo: String,
     val endsAt: Long,
-    val subtitle: String = ""
+    val subtitle: String = "",
+    val art: String = "",
+    val uses: Int = 0,
+    val maxUses: Int = 0
 )
 
 enum class AnnouncementCategory(val label: String) {
@@ -40,7 +43,8 @@ data class Announcement(
     val title: String,
     val message: String,
     val category: AnnouncementCategory,
-    val createdAt: Long
+    val createdAt: Long,
+    val art: String = ""
 )
 
 data class Payment(
@@ -75,7 +79,8 @@ internal fun saleFromFields(code: String, data: Map<String, Any>, end: Long): Sa
     val uses = data.getOrDefault("uses", 0L) as? Long ?: return null
     if (data["active"] != true || percent !in 1L..100L || limit < 0 || uses < 0 || (limit > 0 && uses >= limit)) return null
     val target = if (plan == "all") "All plans" else PLANS.find { it.id == plan }?.name ?: return null
-    return Sale(code, label, percent.toInt(), plan, end, "$code · $target")
+    val art = (data["artkey"] as? String)?.takeIf { it.isNotBlank() } ?: ""
+    return Sale(code, label, percent.toInt(), plan, end, target, art, uses.toInt(), limit.toInt())
 }
 
 fun formatDate(ms: Long): String =

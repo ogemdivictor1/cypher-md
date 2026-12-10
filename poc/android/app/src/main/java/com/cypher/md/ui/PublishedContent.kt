@@ -65,7 +65,8 @@ internal fun rememberPosts(uid: String, enabled: Boolean) = rememberFeed(uid, en
     val message = (d["message"] as? String)?.takeIf { it.isNotBlank() } ?: return@rememberFeed null
     val time = (d["createdAt"] as? Timestamp)?.toDate()?.time ?: return@rememberFeed null
     val category = AnnouncementCategory.entries.find { it.name.equals(d["category"] as? String, ignoreCase = true) } ?: AnnouncementCategory.RELEASE
-    Announcement(doc.id, (d["title"] as? String)?.takeIf { it.isNotBlank() } ?: "CYPHER MD update", message, category, time)
+    val art = (d["artkey"] as? String)?.takeIf { it.isNotBlank() } ?: ""
+    Announcement(doc.id, (d["title"] as? String)?.takeIf { it.isNotBlank() } ?: "CYPHER MD update", message, category, time, art)
 }
 
 @Composable
