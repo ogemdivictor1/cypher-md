@@ -336,22 +336,31 @@ private fun AnnouncementPreviewRow(announcement: Announcement, onClick: () -> Un
 
 @Composable
 private fun PromoRow(sale: Sale, onOpenPlans: () -> Unit) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CypherShapes.md)
+            .clip(CypherShapes.lg)
             .background(CypherColors.SurfaceLow)
-            .border(1.dp, CypherColors.Primary.copy(alpha = 0.4f), CypherShapes.md)
+            .border(1.dp, CypherColors.Primary.copy(alpha = 0.4f), CypherShapes.lg)
             .clickable { onOpenPlans() }
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("${sale.percentOff}%", style = CypherType.headlineMd, color = CypherColors.Primary, modifier = Modifier.width(50.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(sale.label, style = CypherType.titleMd, color = CypherColors.OnSurface)
-            Text("Ends in ${daysUntil(sale.endsAt)}d · ${sale.subtitle}", style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
+        ArtworkBanner(
+            artKey = sale.art,
+            category = AnnouncementCategory.PROMO,
+            modifier = Modifier.fillMaxWidth().height(96.dp),
+            corner = 0.dp
+        )
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("${sale.percentOff}%", style = CypherType.headlineMd, color = CypherColors.Primary, modifier = Modifier.width(50.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(sale.label, style = CypherType.titleMd, color = CypherColors.OnSurface)
+                Text("Ends in ${daysUntil(sale.endsAt)}d · ${sale.subtitle}", style = CypherType.bodySm, color = CypherColors.OnSurfaceVariant)
+            }
+            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = CypherColors.OnSurfaceVariant, modifier = Modifier.size(18.dp))
         }
-        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = CypherColors.OnSurfaceVariant, modifier = Modifier.size(18.dp))
     }
 }
 
