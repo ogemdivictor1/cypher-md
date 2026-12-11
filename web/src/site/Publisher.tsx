@@ -53,7 +53,7 @@ function Workspace({client}:{client:Client}) {
     <header className="ops-mobile"><Brand admin/><div className="header-actions"><Pill tone="green">{client.emulated?'LOCAL':'ADMIN'}</Pill><button className="icon-button" aria-label="Admin menu" aria-expanded={menu} aria-controls="ops-menu" onClick={()=>setMenu(!menu)}>☰</button></div></header>
     {menu&&<nav id="ops-menu" aria-label="Mobile admin sections" className="ops-mobile-menu">{nav}<Link to="/">Download portal ↗</Link><button onClick={logout}>Sign out</button></nav>}
     <main className="ops-main"><header className="ops-title"><div><h1>{section.title}</h1><p>{section.sub}</p></div><Pill tone="green">{client.emulated?'LOCAL EMULATOR':'ADMIN SESSION'}</Pill></header><Message error>{err}</Message><Routes>
-      <Route index element={<Overview db={client.db}/>}/><Route path="announcements" element={<ContentPage key="posts" db={client.db} kind="announcements"/>}/><Route path="promos" element={<ContentPage key="offers" db={client.db} kind="promos"/>}/>
-      <Route path="pricing" element={<PricesPanel db={client.db}/>}/><Route path="users" element={<UsersPage db={client.db}/>}/><Route path="payments" element={<PaymentsPage db={client.db}/>}/><Route path="releases" element={<ReleasesPage/>}/><Route path="*" element={<Navigate to="/admin" replace/>}/>
+      <Route index element={<Overview db={client.db} auth={client.auth}/>}/><Route path="announcements" element={<ContentPage key="posts" auth={client.auth} kind="announcements"/>}/><Route path="promos" element={<ContentPage key="offers" auth={client.auth} kind="promos"/>}/>
+      <Route path="pricing" element={<PricesPanel db={client.db} auth={client.auth}/>}/><Route path="users" element={<UsersPage db={client.db}/>}/><Route path="payments" element={<PaymentsPage db={client.db}/>}/><Route path="releases" element={<ReleasesPage/>}/><Route path="*" element={<Navigate to="/admin" replace/>}/>
     </Routes></main></div>;
 }

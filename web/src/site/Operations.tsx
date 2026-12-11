@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { onSnapshot, collection, where, orderBy, query, limit, Timestamp, type Firestore, type QueryDocumentSnapshot } from 'firebase/firestore';
+import { type Firestore, type QueryDocumentSnapshot } from 'firebase/firestore';
+import type { Auth } from 'firebase/auth';
 import { ContentForm, Panel } from './ContentForms';
+import { adminFeeds } from './cloudApi';
 import { catalog, prices, receipts, setPrices, subscribers, updateSubscriber, userCounts, type Subscriber } from './management';
 import { date, Message, Modal, money, Pill, ReleaseNotes } from './PortalUI';
 import { failure } from './firebaseClient';
@@ -44,26 +46,27 @@ export function UsersPage({db}:{db:Firestore}) {
     {r.data&&<UserTable rows={r.data.rows} open={setDetail}/>}<div className="tools"><button className="action small" disabled={!history.length||r.loading} onClick={()=>setHistory(h=>h.slice(0,-1))}>Previous</button><button className="action small" disabled={!r.data?.next||r.loading} onClick={()=>r.data?.next&&setHistory(h=>[...h,r.data!.next!])}>Next</button></div>
     {detail&&<UserDetail db={db} user={detail} onClose={()=>setDetail(undefined)} saved={()=>{setDetail(undefined);setNotice('Account updated.');r.reload();}}/>}</Panel>;
 }
-export function PricesPanel({db,overview=false}:{db:Firestore;overview?:boolean}) {
+export function PricesPanel({db,auth,overview=false}:{db:Firestore;auth:Auth;overview?:boolean}) {
   const r=useLoad(useCallback(()=>prices(db),[db]),'Read plan catalog');
   const [focus,setFocus]=useState<string>(),[input,setInput]=useState(''),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[notice,setNotice]=useState('');
-  const [promos,setPromos]=useState<string[]>([]),[feedError,setFeedError]=useState('');
-  useEffect(()=>{if(!overview)return;const stop=onSnapshot(query(collection(db,'promos'),where('active','==',true),where('expiresAt','>',Timestamp.now()),orderBy('expiresAt'),limit(5)),s=>{
-    setPromos(s.docs.filter(d=>!d.get('maxUses')||d.get('uses')<d.get('maxUses')).map(d=>`${d.id} · ${d.get('percentOff')}%`));
-  },e=>setFeedError(failure('Read promo badges',e)));return stop;},[db,overview]);
+  const [promos,setPromos]=useState<string[]>([]),[feedError,setFeedError]=useState(''),[promoRev,setPromoRev]=useState(0);
+  useEffect(()=>{if(!overview)return;let live=true;
+    adminFeeds(auth).then(f=>{if(!live)return;const now=Date.now();setPromos(f.promos.filter(p=>p.active&&p.endsAt>now&&(!p.maxUses||p.uses<p.maxUses)).slice(0,5).map(p=>`${p.code} · ${p.percentOff}%`));})
+      .catch(e=>{if(live)setFeedError(failure('Read promo badges',e));});
+    return()=>{live=false;};},[auth,overview,promoRev]);
   async function save(){if(!focus||busy)return;setBusy(true);setErr('');try{await setPrices(db,focus==='raise'?'raise':{id:focus,price:Number(input)});setFocus(undefined);setNotice('Catalog prices saved.');r.reload();}catch(e){setErr(failure('Save plan prices',e));}finally{setBusy(false);}}
   return <Panel title={overview?'Plan Prices & Promo Sales':'Plan price catalog'} aside={<button className="action small" disabled={!r.data||busy} onClick={()=>{setErr('');setFocus('raise');}}>+10% Price</button>}>
     <LoadState resource={r}/><Message>{notice}</Message><div className="price-grid">{r.data?.filter(p=>!overview||['day_1','month_30','year_365'].includes(p.id)).map(p=><button key={p.id} className="price-cell" onClick={()=>{setFocus(p.id);setInput(String(p.price));setErr('');}}>
       <small>{targets[p.id].toUpperCase()}</small><b>{money(p.price)}</b>{!overview&&<small>{p.saved?'Saved catalog':'APK default'}</small>}</button>)}</div>
     {!overview&&<p className="muted">Select a plan to edit its Naira price. v102 uses its built-in base prices; live promos sync now. Checkout is off.</p>}
-    {overview&&<><div className="divider"/><div className="spread"><span className="caption">CREATE PROMO SALE</span><Link to="/admin/promos">Manage offers →</Link></div><ContentForm db={db} kind="promos"/><div className="tools">{promos.map(p=><Pill key={p} tone="orange">{p}</Pill>)}</div><Message error>{feedError}</Message></>}
+    {overview&&<><div className="divider"/><div className="spread"><span className="caption">CREATE PROMO SALE</span><Link to="/admin/promos">Manage offers →</Link></div><ContentForm auth={auth} kind="promos" onSaved={()=>setPromoRev(v=>v+1)}/><div className="tools">{promos.map(p=><Pill key={p} tone="orange">{p}</Pill>)}</div><Message error>{feedError}</Message></>}
     {focus&&<Modal title={focus==='raise'?'Raise catalog prices by 10%':`Edit ${targets[focus]} price`} onClose={()=>setFocus(undefined)}><form className="form-stack" onSubmit={e=>{e.preventDefault();void save();}}>
       {focus==='raise'?<div className="inset">{r.data?.map(p=><div className="spread" key={p.id}><span>{targets[p.id]}</span><span className="mono">{money(p.price)} → {money(Math.round(p.price*1.1))}</span></div>)}</div>:<label className="field">Price (NGN)<input autoFocus type="number" required min={0} max={1e9} step={1} value={input} onChange={e=>setInput(e.target.value)}/></label>}
       <p className="muted">Updates the Firestore catalog. No customer is billed.</p><Message error>{err}</Message><button className="action primary" disabled={busy}>{busy?'Saving…':'Save catalog prices'}</button></form></Modal>}
   </Panel>;
 }
 
-export function Overview({db}:{db:Firestore}) {
+export function Overview({db,auth}:{db:Firestore;auth:Auth}) {
   const release=useRelease();
   const r=useLoad(useCallback(async()=>{const [counts,people,income]=await Promise.all([userCounts(db),subscribers(db,20),receipts(db)]);return {counts,people,income};},[db]),'Read dashboard');
   const x=r.data, active=x?.people.rows.filter(u=>u.status==='active').length;
@@ -74,7 +77,7 @@ export function Overview({db}:{db:Firestore}) {
     ['Revenue (30d)',x?`${x.income.truncated?'≥ ':''}${money(x.income.naira)}`:'—',x?.income.truncated?'Latest 100 receipts':'Successful NGN receipts'],
     ['APK downloads',downloads,release.local?'Local test build · untracked':'Latest GitHub release']
   ].map(([k,v,s])=><div key={k} className="metric"><small>{k.toUpperCase()}</small><strong>{v}</strong><span>{s}</span></div>)}</section>
-  <div className="workspace-grid"><Panel title="Post App Announcement" aside={<Pill tone="orange">PUSHES TO APP</Pill>}><ContentForm db={db} kind="announcements"/></Panel><PricesPanel db={db} overview/></div>
+  <div className="workspace-grid"><Panel title="Post App Announcement" aside={<Pill tone="orange">PUSHES TO APP</Pill>}><ContentForm auth={auth} kind="announcements"/></Panel><PricesPanel db={db} auth={auth} overview/></div>
   <Panel title="Users & Active Subscriptions" aside={<Link to="/admin/users">View all →</Link>}>{x&&<UserTable rows={x.people.rows.slice(0,4)}/>}</Panel></>;
 }
 export function PaymentsPage({db}:{db:Firestore}) {

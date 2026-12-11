@@ -8,7 +8,7 @@ export const catalog = [
   { id:'month_30', days:30, price:2000 }, { id:'year_365', days:365, price:15000 }
 ];
 export type Plan = typeof catalog[number] & { saved: boolean };
-export const millis = (val: unknown) => val instanceof Timestamp ? val.toMillis() : 0;
+export const millis = (val: unknown) => val instanceof Timestamp ? val.toMillis() : typeof val === 'number' ? val : 0;
 export type Subscriber = { id:string; email:string; name:string; device:string; key:string; plan:string; expiry:number; status:string; days:number };
 export async function subscribers(db: Firestore, count: number, cursor?: QueryDocumentSnapshot, email?: string) {
   const users = collection(db, 'users');
@@ -17,10 +17,10 @@ export async function subscribers(db: Firestore, count: number, cursor?: QueryDo
   const models = new Map<string,string>();
   if (keys.length) (await getDocsFromServer(query(collection(db,'devices'),where(documentId(),'in',keys)))).forEach(d => models.set(d.id,String(d.get('model') ?? 'Android')));
   const rows: Subscriber[] = docs.map(d => {
-    const v = d.data(), expiry = 'planExpiresAt' in v ? millis(v.planExpiresAt) : millis(v.trialStartedAt) + 30*DAY;
+    const v = d.data(), expiry = 'planExpiresAt' in v ? millis(v.planExpiresAt) : millis(v.trialStartedAt) + 7*DAY;
     const days = Math.max(0, Math.ceil((expiry - Date.now()) / DAY)), status = (v.status ?? 'active') !== 'active' ? String(v.status) : days ? 'active' : 'expired';
     return {id:d.id, email:String(v.email ?? '—'), name:String(v.displayName || 'Operator'), device: v.activeDeviceKey ? models.get(v.activeDeviceKey) ?? 'Bound Android' : 'Unbound',
-      key:String(v.activeDeviceKey ?? ''), plan:targets[v.plan] ?? (v.plan === 'free_30d' || !v.plan ? 'Free trial' : String(v.plan)), expiry, status, days};
+      key:String(v.activeDeviceKey ?? ''), plan:targets[v.plan] ?? (v.plan === 'free_7d' || v.plan === 'free_30d' || !v.plan ? 'Free trial' : String(v.plan)), expiry, status, days};
   });
   return { rows, next: snap.size > count ? docs.at(-1) : undefined };
 }

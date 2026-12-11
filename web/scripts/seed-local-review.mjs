@@ -23,7 +23,7 @@ await writeFile(out,`CYPHER MD · LOCAL WEBSITE REVIEW ONLY\nURL: http://127.0.0
 
 const now=Date.now(),day=86400000,base=`projects/${project}/databases/(default)/documents`,s=stringValue=>({stringValue}),i=value=>({integerValue:String(value)}),t=ms=>({timestampValue:new Date(ms).toISOString()}),b=booleanValue=>({booleanValue});
 const wr=(p,fields)=>({update:{name:`${base}/${p}`,fields}});const writes=[];
-for(const [n,[alias,device,tier,days]] of [['river','Infinix X6728B','month_30',21],['cedar','Android test phone','year_365',243],['oak','Android test phone','free_30d',16],['sage','Android test phone','day_1',-3]].entries()){
+for(const [n,[alias,device,tier,days]] of [['river','Infinix X6728B','month_30',21],['cedar','Android test phone','year_365',243],['oak','Android test phone','free_7d',16],['sage','Android test phone','day_1',-3]].entries()){
   const id=`preview-${alias}`,key=createHash('sha256').update(id).digest('hex');
   writes.push(wr(`users/${id}`,{email:s(`${alias}@example.test`),displayName:s(alias),trialStartedAt:t(now-(n+2)*day),plan:s(tier),planExpiresAt:t(now+days*day),activeDeviceKey:s(key)}),wr(`devices/${key}`,{uid:s(id),boundAt:t(now-day),model:s(device)}));
 }
